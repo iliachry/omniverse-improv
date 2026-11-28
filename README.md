@@ -53,7 +53,9 @@ uv venv && uv pip install -r requirements.txt pytest hypothesis
 uv run python usd_viewer/server.py
 ```
 
-Open `http://localhost:8088`. The same Studio is published as a static site from `docs/`
+Open `http://localhost:8088`. The server binds to `127.0.0.1` only; pass `--host 0.0.0.0` to
+reach it from other machines on your LAN (and `--port` to change the port). It serves only the
+stages `/api/stages` lists and files inside `replicator/_sdg_output/`. The same Studio is published as a static site from `docs/`
 (rebuild it with `uv run python usd_viewer/export_static_demo.py`).
 
 ### Generate stages
@@ -94,7 +96,7 @@ uv run python usd_generators/export_usdz.py --input usd_generators/output_bim_ce
 uv run pytest tests/ -v
 ```
 
-70 tests across 8 files. The 4 browser tests in `tests/test_studio_e2e.py` run
+90 tests across 9 files. The 4 browser tests in `tests/test_studio_e2e.py` run
 `e2e/studio.spec.mjs` in headless Chromium and are skipped unless Node and Playwright are installed:
 
 ```bash

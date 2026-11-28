@@ -3,6 +3,7 @@ Standalone Local Web Server for OpenUSD 3D Visualizer and Synthetic Data Dashboa
 Serves the interactive Three.js 3D viewport, USD Outliner, Live PBR Editor, and SDG APIs.
 """
 
+import argparse
 import http.server
 import json
 import mimetypes
@@ -10,7 +11,7 @@ import os
 import socketserver
 import sys
 import urllib.parse
-from typing import List
+from typing import List, Optional
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE_DIR = os.path.dirname(CURRENT_DIR)
@@ -22,6 +23,8 @@ if WORKSPACE_DIR not in sys.path:
 from usd_parser import parse_usd_stage
 
 PORT = 8088
+#: Loopback by default; pass ``--host 0.0.0.0`` to expose the Studio on the LAN.
+HOST = "127.0.0.1"
 STATIC_DIR = os.path.join(CURRENT_DIR, "static")
 SDG_DIR = os.path.join(WORKSPACE_DIR, "replicator", "_sdg_output")
 
@@ -49,6 +52,27 @@ def find_usd_files(base_dir: str) -> List[dict]:
     return usd_files
 
 
+def resolve_stage_path(requested: str) -> Optional[str]:
+    """Map a ``relPath`` from :func:`find_usd_files` to its file, or ``None``.
+
+    Only stages the workspace listing exposes can be opened: absolute paths,
+    ``..`` segments and anything outside the listing are rejected.
+    """
+    for entry in find_usd_files(WORKSPACE_DIR):
+        if entry["relPath"] == requested:
+            return entry["fullPath"]
+    return None
+
+
+def resolve_sdg_media(name: str) -> Optional[str]:
+    """Map a ``/sdg_media/<name>`` request to a regular file inside ``SDG_DIR``, or ``None``."""
+    root = os.path.realpath(SDG_DIR)
+    target = os.path.realpath(os.path.join(root, name))
+    if os.path.commonpath([root, target]) != root or target == root:
+        return None
+    return target if os.path.isfile(target) else None
+
+
 class USDViewerHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=STATIC_DIR, **kwargs)
@@ -68,18 +92,14 @@ class USDViewerHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         elif path == "/api/stage":
-            rel_or_full = query.get("path", [""])[0]
-            if not rel_or_full:
+            requested = query.get("path", [""])[0]
+            if not requested:
                 self.send_error(400, "Missing 'path' query parameter")
                 return
 
-            if not os.path.isabs(rel_or_full):
-                target_path = os.path.normpath(os.path.join(WORKSPACE_DIR, rel_or_full))
-            else:
-                target_path = os.path.normpath(rel_or_full)
-
-            if not os.path.exists(target_path):
-                self.send_error(404, f"Stage file not found: {rel_or_full}")
+            target_path = resolve_stage_path(requested)
+            if target_path is None:
+                self.send_error(404, "Stage not found")
                 return
 
             try:
@@ -113,9 +133,9 @@ class USDViewerHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         elif path.startswith("/sdg_media/"):
-            filename = path[len("/sdg_media/"):]
-            file_path = os.path.join(SDG_DIR, filename)
-            if os.path.exists(file_path):
+            filename = urllib.parse.unquote(path[len("/sdg_media/"):])
+            file_path = resolve_sdg_media(filename)
+            if file_path is not None:
                 mime, _ = mimetypes.guess_type(file_path)
                 self.send_response(200)
                 self.send_header("Content-Type", mime or "application/octet-stream")
@@ -131,10 +151,11 @@ class USDViewerHandler(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
 
 
-def run_server(port: int = PORT):
+def run_server(port: int = PORT, host: str = HOST):
     os.makedirs(STATIC_DIR, exist_ok=True)
-    with socketserver.TCPServer(("", port), USDViewerHandler) as httpd:
-        print(f"[*] OpenUSD 3D Studio & SDG Dashboard running at: http://localhost:{port}")
+    with socketserver.TCPServer((host, port), USDViewerHandler) as httpd:
+        shown = "localhost" if host in ("127.0.0.1", "localhost") else host
+        print(f"[*] OpenUSD 3D Studio & SDG Dashboard running at: http://{shown}:{port}")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
@@ -142,4 +163,9 @@ def run_server(port: int = PORT):
 
 
 if __name__ == "__main__":
-    run_server()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--host", default=HOST,
+                        help="interface to bind (default 127.0.0.1; use 0.0.0.0 to serve the LAN)")
+    parser.add_argument("--port", type=int, default=PORT, help=f"port to listen on (default {PORT})")
+    args = parser.parse_args()
+    run_server(port=args.port, host=args.host)
