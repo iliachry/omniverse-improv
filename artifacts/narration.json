@@ -1,0 +1,50 @@
+[
+  {
+    "t": 106,
+    "text": "A georeferenced BIM stage, rendered with WebGPU."
+  },
+  {
+    "t": 3813,
+    "text": "The outliner is a keyboard tree with a path filter."
+  },
+  {
+    "t": 9622,
+    "text": "Selecting a prim opens its USD, physics and BIM data."
+  },
+  {
+    "t": 15513,
+    "text": "Material edits apply live to the preview surface."
+  },
+  {
+    "t": 19623,
+    "text": "TSL looks are node shaders with live uniforms."
+  },
+  {
+    "t": 25112,
+    "text": "Filters isolate storeys and disciplines. Then X-ray and the sun study."
+  },
+  {
+    "t": 33220,
+    "text": "Clash review highlights interferences and exports BCF."
+  },
+  {
+    "t": 40057,
+    "text": "4D phasing replays construction month by month."
+  },
+  {
+    "t": 48205,
+    "text": "Rapier physics runs straight from USD physics schemas."
+  },
+  {
+    "t": 56547,
+    "text": "The edited, simulated scene exports to valid USDA."
+  },
+  {
+    "t": 60664,
+    "text": "The robot arm renders its capsule links."
+  },
+  {
+    "t": 64268,
+    "text": "The dataset viewer overlays boxes and masks."
+  }
+]

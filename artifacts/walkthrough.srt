@@ -1,0 +1,59 @@
+1
+00:00:00,106 --> 00:00:03,763
+A georeferenced BIM stage, rendered with
+WebGPU.
+
+2
+00:00:03,813 --> 00:00:07,014
+The outliner is a keyboard tree with a
+path filter.
+
+3
+00:00:09,622 --> 00:00:13,605
+Selecting a prim opens its USD, physics
+and BIM data.
+
+4
+00:00:15,513 --> 00:00:18,743
+Material edits apply live to the preview
+surface.
+
+5
+00:00:19,623 --> 00:00:23,023
+TSL looks are node shaders with live
+uniforms.
+
+6
+00:00:25,112 --> 00:00:29,732
+Filters isolate storeys and disciplines.
+Then X-ray and the sun study.
+
+7
+00:00:33,220 --> 00:00:37,233
+Clash review highlights interferences and
+exports BCF.
+
+8
+00:00:40,057 --> 00:00:43,516
+4D phasing replays construction month by
+month.
+
+9
+00:00:48,205 --> 00:00:51,891
+Rapier physics runs straight from USD
+physics schemas.
+
+10
+00:00:56,547 --> 00:01:00,561
+The edited, simulated scene exports to
+valid USDA.
+
+11
+00:01:00,664 --> 00:01:03,495
+The robot arm renders its capsule links.
+
+12
+00:01:04,268 --> 00:01:07,494
+The dataset viewer overlays boxes and
+masks.
+

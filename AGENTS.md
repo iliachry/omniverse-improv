@@ -37,12 +37,16 @@ python robotics/ik_solver.py
 python replicator/generate_synthetic_dataset_standalone.py
 python replicator/export_coco_yolo.py
 
-# 4. Validate Apple USDZ packaging pipeline
-python usd_generators/export_usdz.py --input usd_generators/output_physics_playground.usda
+# 4. Validate Apple USDZ packaging pipeline (OpenUSD validators + AR QuickLook rules)
+python usd_generators/export_usdz.py --input usd_generators/output_physics_playground.usda --check
 
 # 5. Rebuild the static GitHub Pages bundle and validate JavaScript syntax
 python usd_viewer/export_static_demo.py
-node -c docs/viewer.js
+for f in $(find usd_viewer/static/js e2e scripts -name '*.js' -o -name '*.mjs'); do node --check "$f"; done
+
+# 5b. Browser walkthrough (needs `npm ci`); after any usd_viewer/static change also re-record the video
+node e2e/studio.spec.mjs --no-video
+scripts/render_walkthrough.sh
 
 # 6. Push and Verify Remote GitHub Actions CI Run Status
 git push origin main
@@ -84,7 +88,13 @@ git push origin main
 * **Window Flags**: Do not pass unsupported bitflags (e.g. `flags=ui.WINDOW_FLAGS_NO_SCROLLBAR`) to `omni.ui.Window` constructor.
 * **Dual Runtimes**: Ensure all core logic in `core/` can run headless with `pxr` alone without requiring `omni.usd` / Kit to be present.
 
-### 4. Git Hygiene & Artifact Safety
+### 4. Determinism, Validation & the Studio
+* Generators must save with `core.openusd.stage_utils.save_stage(stage)` (sets `defaultPrim`, rounds floats to 6 decimals); never call `stage.GetRootLayer().Save()` directly.
+* `usd_parser` rotation angles equal three.js Euler order `"XYZ"` and USD `rotateZYX`; the browser writer (`usda_writer.js`) depends on this (`tests/test_usd_roundtrip.py::test_rotation_convention_matches_threejs_xyz`).
+* Web libraries are vendored (`scripts/vendor_web_deps.sh`); do not add CDN `<script>` tags. CesiumJS is the one lazy CDN load.
+* New user-facing features get a `FEAT-XX` row in `docs/FEATURE_CATALOG.md` and a check in `e2e/studio.spec.mjs` or `tests/`.
+
+### 5. Git Hygiene & Artifact Safety
 * Never commit heavy build directories:
   * `kit-app-template/_build/`, `kit-app-template/_repo/`, `.venv/`, `.pytest_cache/`, `_sdg_output/`
 * Keep all test artifacts temporary or cleaned up via `pytest` fixtures (`tmp_path`).
@@ -95,7 +105,7 @@ git push origin main
 
 The GitHub Actions workflow runs on every push and PR:
 * **Operating Systems:** `ubuntu-latest`, `windows-latest`
-* **Python Versions:** `3.10`, `3.11`, `3.12`
+* **Python Versions:** `3.10`, `3.11` (plus an `e2e` job: Node 22 + Playwright Chromium on `ubuntu-latest`)
 * **Checks:**
   1. `pip install -r requirements.txt`
   2. Execution of all generator scripts in `usd_generators/`

@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-11-28T07:55:21.634Z",
+  "harness": "e2e/studio.spec.mjs (Playwright, headless Chromium)",
+  "viewport": "1440x900",
+  "visibleInteractiveControls": 19,
+  "visibleChoiceGroups": 4,
+  "activeMacroRegions": 3,
+  "chromeToContentRatio": 0.634,
+  "hudOcclusionRatio": 0.089,
+  "horizontalOverflowPx": 0,
+  "minTapTargetPx": 44,
+  "headerRows": 1,
+  "headerItems": 7,
+  "primaryCtaCount": 1,
+  "expandedTablesVisible": 0,
+  "wcagContrast": {
+    "minTextContrastRatio": 7.7,
+    "minWhiteBackdropBoundRatio": 7.7,
+    "worstElement": "span#renderer-badge. \"WebGPU\""
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "visibleInteractiveControls": 10,
+    "visibleChoiceGroups": 3,
+    "activeMacroRegions": 1,
+    "chromeToContentRatio": 0.071,
+    "hudOcclusionRatio": 0.202,
+    "horizontalOverflowPx": 0,
+    "minTapTargetPx": 44,
+    "headerRows": 1,
+    "headerItems": 3,
+    "primaryCtaCount": 1,
+    "expandedTablesVisible": 0,
+    "wcagContrast": {
+      "minTextContrastRatio": 8.69,
+      "minWhiteBackdropBoundRatio": 8.69,
+      "worstElement": "label#.range-label \"Sun\""
+    }
+  },
+  "stepsToValue": 1,
+  "stateCompleteness": [
+    "loading",
+    "empty-selection",
+    "error-with-retry",
+    "no-dataset"
+  ],
+  "features": [
+    {
+      "id": "FEAT-01",
+      "name": "stage loads and renders",
+      "passed": true,
+      "backend": "WebGPU",
+      "prims": 88
+    },
+    {
+      "id": "FEAT-02",
+      "name": "outliner tree keyboard + filter",
+      "passed": true,
+      "expanded": "true",
+      "shown": 4
+    },
+    {
+      "id": "FEAT-03",
+      "name": "select prim (tree + viewport pick)",
+      "passed": true,
+      "path": "/World/BIM_Facility/Storey_03_Rooftop/MEP/SolarArray_R2_P2",
+      "box": true,
+      "inspector": "/World/BIM_Facility/Storey_03_Rooftop/MEP/SolarArray_R2_P2",
+      "picked": "/World/BIM_Facility/Storey_03_Rooftop/MEP/SolarArray_R2_P3"
+    },
+    {
+      "id": "FEAT-04",
+      "name": "live PBR material edit",
+      "passed": true,
+      "r": 0.15,
+      "m": 0.85,
+      "c": "ff8800"
+    },
+    {
+      "id": "FEAT-05",
+      "name": "TSL look + live uniform",
+      "passed": true,
+      "node": true,
+      "sameMaterial": true,
+      "power": 5
+    },
+    {
+      "id": "FEAT-08",
+      "name": "BIM storey/discipline filters, X-ray, solar",
+      "passed": true,
+      "all": 88,
+      "roof": 20,
+      "roofMep": 15,
+      "xray": 23,
+      "sun": {
+        "y": 958,
+        "label": "17:30 · 33°"
+      }
+    },
+    {
+      "id": "FEAT-09",
+      "name": "clash review + BCF export + Escape",
+      "passed": true,
+      "clashCards": 2,
+      "critical": 1,
+      "clashClosed": true
+    },
+    {
+      "id": "FEAT-10",
+      "name": "4D phasing scrub + playback",
+      "passed": true,
+      "m3": 15,
+      "m12": 88,
+      "month": 3
+    },
+    {
+      "id": "FEAT-11",
+      "name": "georeferenced stage exposes Globe, CesiumJS not preloaded",
+      "passed": true,
+      "shown": true,
+      "cesiumLoaded": false,
+      "lat": 37.9753
+    },
+    {
+      "id": "FEAT-10",
+      "name": "stage switch closes 4D mode and stops playback",
+      "passed": true,
+      "is4D": false,
+      "playing": false,
+      "timer": null,
+      "open": false
+    },
+    {
+      "id": "FEAT-07",
+      "name": "Rapier physics: deterministic, presets, kick",
+      "passed": true,
+      "deterministic": true,
+      "moved": true,
+      "bodies": 50,
+      "simulating": true,
+      "steps": 240,
+      "gravity": -1.62,
+      "restitution": 0.800000011920929
+    },
+    {
+      "id": "FEAT-06",
+      "name": "export edited + simulated scene to .usda",
+      "passed": true,
+      "file": "output_physics_playground_edited.usda",
+      "path": "/World/Props/TriggerSphere",
+      "position": [
+        -116.16705656051636,
+        -352.2153854370117,
+        -2148.5794067382812
+      ]
+    },
+    {
+      "id": "FEAT-14",
+      "name": "robotics stage with UsdGeom.Capsule renders",
+      "passed": true,
+      "capsules": 2
+    },
+    {
+      "id": "FEAT-12",
+      "name": "synthetic dataset viewer + Escape",
+      "passed": true,
+      "frame": 2,
+      "json": true,
+      "open": true,
+      "sdgClosed": true
+    },
+    {
+      "id": "FEAT-01",
+      "name": "forced WebGL2 fallback renders",
+      "passed": true,
+      "backend": "WebGL2"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "secretLeaks": 0,
+  "zeroViolations": true
+}

@@ -1,0 +1,932 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 0.01
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Xform "Environment"
+    {
+        def DomeLight "DomeLight"
+        {
+            color3f inputs:color = (0.95, 0.98, 1)
+            float inputs:intensity = 600
+        }
+        def DistantLight "SunLight"
+        {
+            color3f inputs:color = (1, 0.96, 0.9)
+            float inputs:intensity = 3500
+            double3 xformOp:translate = (0, 0, 0)
+            double3 xformOp:rotateZYX = (-55.497306, 21.634715, 28.208668)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX"]
+        }
+        def Plane "GroundPlane" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/M_Ground>
+            bool physics:collisionEnabled = 1
+            double width = 3000
+            double length = 3000
+            uniform token axis = "Y"
+            double3 xformOp:translate = (0, 0, 0)
+            double3 xformOp:rotateZYX = (0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+        }
+    }
+    def Xform "Materials"
+    {
+        def Material "M_Ground"
+        {
+            token outputs:surface.connect = </World/Materials/M_Ground/PreviewSurface.outputs:surface>
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.15, 0.16, 0.18)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:roughness = 0.5
+                float inputs:metallic = 0
+                float inputs:opacity = 1
+                float inputs:ior = 1.5
+                token outputs:surface
+            }
+        }
+        def Material "M_Ramp"
+        {
+            token outputs:surface.connect = </World/Materials/M_Ramp/PreviewSurface.outputs:surface>
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.2, 0.4, 0.8)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:roughness = 0.3
+                float inputs:metallic = 0.2
+                float inputs:opacity = 1
+                float inputs:ior = 1.5
+                token outputs:surface
+            }
+        }
+        def Material "M_TriggerBall"
+        {
+            token outputs:surface.connect = </World/Materials/M_TriggerBall/PreviewSurface.outputs:surface>
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1, 0.2, 0.1)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:roughness = 0.1
+                float inputs:metallic = 0.9
+                float inputs:opacity = 1
+                float inputs:ior = 1.5
+                token outputs:surface
+            }
+        }
+        def Material "M_Domino"
+        {
+            token outputs:surface.connect = </World/Materials/M_Domino/PreviewSurface.outputs:surface>
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0, 0.85, 0.7)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:roughness = 0.2
+                float inputs:metallic = 0.1
+                float inputs:opacity = 1
+                float inputs:ior = 1.5
+                token outputs:surface
+            }
+        }
+        def Material "M_TargetBox"
+        {
+            token outputs:surface.connect = </World/Materials/M_TargetBox/PreviewSurface.outputs:surface>
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1, 0.7, 0.1)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:opacity = 1
+                float inputs:ior = 1.5
+                token outputs:surface
+            }
+        }
+        def Material "M_TriggerBall_World_Props_TriggerSphere"
+        {
+            token outputs:surface.connect = </World/Materials/M_TriggerBall_World_Props_TriggerSphere/PreviewSurface.outputs:surface>
+            def Shader "PreviewSurface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1, 0.2, 0.1)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:roughness = 0.33
+                float inputs:metallic = 0.9
+                float inputs:opacity = 1
+                float inputs:ior = 1.5
+                token outputs:surface
+            }
+        }
+    }
+    def Xform "Props"
+    {
+        def Cube "LaunchRamp" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/M_Ramp>
+            bool physics:collisionEnabled = 1
+            double size = 1
+            double3 xformOp:translate = (-80, 24, 0)
+            double3 xformOp:rotateZYX = (0, 0, -18)
+            double3 xformOp:scale = (120, 6, 24)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+        }
+        def Sphere "TriggerSphere" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Materials/M_TriggerBall_World_Props_TriggerSphere>
+            bool physics:rigidBodyEnabled = 1
+            bool physics:collisionEnabled = 1
+            float physics:mass = 8
+            float physics:density = 0
+            uniform token physics:approximation = "boundingSphere"
+            double radius = 12
+            double3 xformOp:translate = (-116.167057, -352.215385, -2148.579407)
+            double3 xformOp:rotateZYX = (171.208941, 10.404577, 4.930971)
+            double3 xformOp:scale = (1, 1, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+        }
+        def Xform "Dominoes"
+        {
+            def Cube "Domino_00" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (-18.786153, 11.027364, 0.141676)
+                double3 xformOp:rotateZYX = (-0.001698, -15.774268, -0.975181)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_01" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (-8.000739, 10.999522, 6.82821)
+                double3 xformOp:rotateZYX = (0.000004, -29.322147, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_02" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (3.999177, 10.999519, 13.393959)
+                double3 xformOp:rotateZYX = (0.000001, -27.883004, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_03" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (15.999183, 10.999519, 19.445032)
+                double3 xformOp:rotateZYX = (0.000001, -25.46244, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_04" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (27.999255, 10.99952, 24.74888)
+                double3 xformOp:rotateZYX = (0.000002, -22.045501, 0.000018)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_05" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (39.999279, 10.999519, 29.101366)
+                double3 xformOp:rotateZYX = (0.000008, -17.649375, 0.000059)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_06" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (51.999241, 10.999518, 32.335773)
+                double3 xformOp:rotateZYX = (0.000008, -12.361366, 0.000058)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_07" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (63.999236, 10.999518, 34.327555)
+                double3 xformOp:rotateZYX = (0.000008, -6.374964, 0.000057)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_08" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (75.999248, 10.999518, 35.000163)
+                double3 xformOp:rotateZYX = (0.000008, 0, 0.000057)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_09" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (87.999237, 10.999518, 34.327418)
+                double3 xformOp:rotateZYX = (-0.000008, 6.374964, 0.000057)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_10" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (99.999249, 10.999518, 32.335797)
+                double3 xformOp:rotateZYX = (-0.000008, 12.361366, 0.000058)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_11" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (111.999285, 10.999519, 29.101509)
+                double3 xformOp:rotateZYX = (-0.000008, 17.649375, 0.000059)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_12" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (123.999286, 10.99952, 24.748594)
+                double3 xformOp:rotateZYX = (-0.000002, 22.045501, 0.000018)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_13" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (135.999131, 10.999519, 19.444883)
+                double3 xformOp:rotateZYX = (-0.000001, 25.46244, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_14" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (147.99912, 10.999519, 13.393882)
+                double3 xformOp:rotateZYX = (-0.000001, 27.883004, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_15" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (159.999275, 10.999522, 6.828113)
+                double3 xformOp:rotateZYX = (-0.000004, 29.322147, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_16" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (171.999276, 10.99952, -0.000048)
+                double3 xformOp:rotateZYX = (-0.000002, 29.799169, 0.000018)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_17" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (183.999276, 10.999522, -6.82821)
+                double3 xformOp:rotateZYX = (-0.000004, 29.322147, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_18" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (195.999122, 10.999519, -13.393959)
+                double3 xformOp:rotateZYX = (-0.000001, 27.883004, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_19" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (207.999086, 10.999519, -19.445032)
+                double3 xformOp:rotateZYX = (-0.000001, 25.46244, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_20" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (219.999218, 10.99952, -24.74888)
+                double3 xformOp:rotateZYX = (-0.000002, 22.045501, 0.000018)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_21" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (231.999207, 10.999519, -29.101366)
+                double3 xformOp:rotateZYX = (-0.000008, 17.649375, 0.000059)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_22" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (243.999243, 10.999518, -32.335773)
+                double3 xformOp:rotateZYX = (-0.000008, 12.361366, 0.000058)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_23" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (255.999207, 10.999518, -34.327555)
+                double3 xformOp:rotateZYX = (-0.000008, 6.374964, 0.000057)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_24" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (267.99922, 10.999518, -34.999835)
+                double3 xformOp:rotateZYX = (0.000008, 0, 0.000056)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_25" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (279.999208, 10.999518, -34.327418)
+                double3 xformOp:rotateZYX = (0.000008, -6.374964, 0.000057)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_26" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (291.999245, 10.999518, -32.335797)
+                double3 xformOp:rotateZYX = (0.000008, -12.361366, 0.000058)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_27" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (303.999209, 10.999519, -29.101509)
+                double3 xformOp:rotateZYX = (0.000008, -17.649375, 0.000059)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_28" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (315.999222, 10.99952, -24.748594)
+                double3 xformOp:rotateZYX = (0.000002, -22.045501, 0.000018)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_29" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (327.999091, 10.999519, -19.444883)
+                double3 xformOp:rotateZYX = (0.000001, -25.46244, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_30" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (339.999127, 10.999519, -13.393882)
+                double3 xformOp:rotateZYX = (0.000001, -27.883004, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Domino_31" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_Domino>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 1100
+                uniform token physics:approximation = "boundingCube"
+                double size = 1
+                double3 xformOp:translate = (351.999187, 10.999522, -6.828113)
+                double3 xformOp:rotateZYX = (0.000004, -29.322147, 0.00002)
+                double3 xformOp:scale = (3.5, 22, 11)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+        }
+        def Xform "Pyramid"
+        {
+            def Cube "Level_0_Block_0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.949089, 6.717101, -29.531822)
+                double3 xformOp:rotateZYX = (-0.010771, 0.040733, 0.000701)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_0_Block_1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.929849, 6.716136, -14.751787)
+                double3 xformOp:rotateZYX = (-0.007849, 0.051011, -0.001102)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_0_Block_2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.91819, 6.716574, -0.056241)
+                double3 xformOp:rotateZYX = (0.009865, 0.041525, 0.000157)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_0_Block_3" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.931422, 6.715822, 14.687002)
+                double3 xformOp:rotateZYX = (0.002839, 0.040685, 0.001373)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_0_Block_4" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.960557, 6.717266, 29.418546)
+                double3 xformOp:rotateZYX = (0.00577, 0.032031, -0.000585)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_1_Block_0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.96554, 20.148872, -22.076738)
+                double3 xformOp:rotateZYX = (-0.031131, 0.01545, -0.001046)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_1_Block_1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.978796, 20.146914, -7.357232)
+                double3 xformOp:rotateZYX = (-0.037006, 0.064145, -0.001023)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_1_Block_2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.974957, 20.146772, 7.350715)
+                double3 xformOp:rotateZYX = (0.048128, 0.057384, 0.002631)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_1_Block_3" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.967376, 20.148325, 22.068118)
+                double3 xformOp:rotateZYX = (0.010507, 0.159668, 0.000379)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_2_Block_0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (384.02586, 33.581197, -14.563218)
+                double3 xformOp:rotateZYX = (0.011741, 0.015037, -0.001273)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_2_Block_1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.978486, 33.580485, 0.098519)
+                double3 xformOp:rotateZYX = (-0.014614, 0.000375, 0.000982)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_2_Block_2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (384.002614, 33.579975, 14.826736)
+                double3 xformOp:rotateZYX = (0.012966, 0.047388, 0.001728)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_3_Block_0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (384.003901, 47.015035, -7.135414)
+                double3 xformOp:rotateZYX = (0.006737, -0.057747, -0.000031)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_3_Block_1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.943582, 47.015718, 7.888033)
+                double3 xformOp:rotateZYX = (-0.003665, -0.106269, 0.001239)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+            def Cube "Level_4_Block_0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/M_TargetBox>
+                bool physics:rigidBodyEnabled = 1
+                bool physics:collisionEnabled = 1
+                float physics:mass = 0
+                float physics:density = 500
+                uniform token physics:approximation = "boundingCube"
+                double size = 13.44
+                double3 xformOp:translate = (383.954024, 60.451782, -0.997457)
+                double3 xformOp:rotateZYX = (-0.003091, -0.328265, 0.000639)
+                double3 xformOp:scale = (1, 1, 1)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX", "xformOp:scale"]
+            }
+        }
+    }
+    def Xform "Cameras"
+    {
+        def Camera "MainCamera"
+        {
+            float focalLength = 35
+            double3 xformOp:translate = (120, 180, 320)
+            double3 xformOp:rotateZYX = (-26.118939, 16.264055, 7.818786)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZYX"]
+        }
+    }
+}

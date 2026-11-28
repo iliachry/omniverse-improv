@@ -33,7 +33,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest pytest-cov
+          pip install pytest pytest-cov hypothesis
 
       - name: Generate Kinetic Physics Playground
         run: python usd_generators/generate_physics_playground.py
@@ -71,6 +71,11 @@ jobs:
       - name: Export YOLOv8 & COCO Synthetic Datasets
         run: python replicator/export_coco_yolo.py
 
+      - name: Package & Validate AR QuickLook USDZ
+        run: |
+          python usd_generators/export_usdz.py --input usd_generators/output_physics_playground.usda --check
+          python usd_generators/export_usdz.py --input usd_generators/output_bim_cesium.usda --check
+
       - name: Build WebGL 3D Studio Static Demo & Enforce Drift Check
         run: |
           python usd_viewer/export_static_demo.py
@@ -80,9 +85,37 @@ jobs:
 
       - name: Validate JavaScript ES Modules Syntax
         run: |
-          node -c docs/viewer.js
-          node -c docs/js/main.js
-          node -c usd_viewer/static/js/main.js
+          for f in $(find usd_viewer/static/js e2e scripts -name '*.js' -o -name '*.mjs'); do node --check "$f"; done
+        shell: bash
 
       - name: Run Pytest Test Suite
         run: pytest tests/ -v
+
+  e2e:
+    name: Studio browser walkthrough (Playwright, headless Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt pytest hypothesis
+          npm ci
+          npx playwright install --with-deps chromium
+          python replicator/generate_synthetic_dataset_standalone.py
+
+      - name: Run Studio E2E (FEAT-01..FEAT-12, FEAT-14)
+        run: pytest tests/test_studio_e2e.py -v
