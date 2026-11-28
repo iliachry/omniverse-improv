@@ -26,11 +26,15 @@ STATIC_DIR = os.path.join(CURRENT_DIR, "static")
 SDG_DIR = os.path.join(WORKSPACE_DIR, "replicator", "_sdg_output")
 
 
+#: Directories that hold build output or test evidence, never stages to browse.
+SKIP_DIRS = {"node_modules", "__pycache__", "kit-app-template", "docs", "evidence", "artifacts", "e2e"}
+
+
 def find_usd_files(base_dir: str) -> List[dict]:
     """Find all .usd, .usda, and .usdc files in the workspace."""
     usd_files = []
     for root, dirs, files in os.walk(base_dir):
-        dirs[:] = [d for d in dirs if not d.startswith(".") and d != "node_modules" and d != "__pycache__" and d != "kit-app-template"]
+        dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d not in SKIP_DIRS)
         for file in files:
             if file.endswith((".usda", ".usd", ".usdc")):
                 full_path = os.path.join(root, file)

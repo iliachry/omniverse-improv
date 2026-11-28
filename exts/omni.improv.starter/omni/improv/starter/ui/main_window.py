@@ -12,6 +12,9 @@ from ..core.stage_builder import StageBuilder
 from ..core.physics_helper import PhysicsHelper
 from .widgets import create_section_header, create_action_card, create_slider_row
 
+#: Seed for the window's spawn PRNG (domino scatter, sphere rain, tower jitter).
+SPAWN_SEED = 20260922
+
 try:
     import omni.ui as ui
     import omni.usd
@@ -33,6 +36,8 @@ class MainWindow:
         self._enable_physics = True
         self._current_material_preset = "neon_cyan"
         self._spawn_height = 60.0
+        # Seeded PRNG: spawns are reproducible run-to-run (same seed -> same layout).
+        self._rng = random.Random(SPAWN_SEED)
         self._gravity_val = 981.0
         self._domino_count = 25
         self._tower_floors = 7
@@ -247,8 +252,8 @@ class MainWindow:
             return
         self._spawn_counter += 1
         path = f"/World/Props/BlockTower_{self._spawn_counter}"
-        x_offset = random.uniform(-40.0, 40.0)
-        z_offset = random.uniform(-40.0, 40.0)
+        x_offset = self._rng.uniform(-40.0, 40.0)
+        z_offset = self._rng.uniform(-40.0, 40.0)
         StageBuilder.spawn_destructible_tower(stage, path, floors=8, base_pos=(x_offset, 0.0, z_offset))
         print(f"[Omniverse Improv Starter] Spawned block tower at {path}")
 
@@ -260,11 +265,11 @@ class MainWindow:
         for i in range(15):
             self._spawn_counter += 1
             path = f"/World/Props/Ball_{self._spawn_counter}"
-            rx = random.uniform(-60.0, 60.0)
-            ry = self._spawn_height + random.uniform(20.0, 100.0)
-            rz = random.uniform(-60.0, 60.0)
-            radius = random.uniform(8.0, 18.0)
-            preset = random.choice(presets)
+            rx = self._rng.uniform(-60.0, 60.0)
+            ry = self._spawn_height + self._rng.uniform(20.0, 100.0)
+            rz = self._rng.uniform(-60.0, 60.0)
+            radius = self._rng.uniform(8.0, 18.0)
+            preset = self._rng.choice(presets)
 
             StageBuilder.spawn_primitive(
                 stage,
@@ -282,8 +287,8 @@ class MainWindow:
             return
         self._spawn_counter += 1
         path = f"/World/Props/{prim_type}_{self._spawn_counter}"
-        rx = random.uniform(-20.0, 20.0)
-        rz = random.uniform(-20.0, 20.0)
+        rx = self._rng.uniform(-20.0, 20.0)
+        rz = self._rng.uniform(-20.0, 20.0)
 
         StageBuilder.spawn_primitive(
             stage,

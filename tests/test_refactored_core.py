@@ -1,6 +1,8 @@
 """Unit tests for the centralized core OpenUSD and BIM libraries.
 Tests core.openusd.stage_utils, core.bim.spatial_clash,
 core.bim.phasing_schedule, and core.bim.facility_builder.
+
+Feature catalog (docs/FEATURE_CATALOG.md): FEAT-09 (clash AABB + BCF export), FEAT-10 (phasing engine), FEAT-13 (stage utils).
 """
 
 from __future__ import annotations

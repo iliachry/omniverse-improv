@@ -1,5 +1,6 @@
 #usda 1.0
 (
+    defaultPrim = "World"
     metersPerUnit = 0.01
     upAxis = "Y"
 )
@@ -91,7 +92,7 @@ def Xform "World"
                 uniform token axis = "Y"
                 double height = 4
                 rel material:binding = </World/Materials/M_NeonCyan>
-                double radius = 7.5600000000000005
+                double radius = 7.56
             }
 
             def Cylinder "Cap" (
@@ -109,7 +110,7 @@ def Xform "World"
 
         def Xform "Pillar_01"
         {
-            double3 xformOp:translate = (84.8528137423857, 57, 84.85281374238569)
+            double3 xformOp:translate = (84.852814, 57, 84.852814)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
             def Cylinder "Shaft" (
@@ -129,7 +130,7 @@ def Xform "World"
                 uniform token axis = "Y"
                 double height = 4
                 rel material:binding = </World/Materials/M_NeonOrange>
-                double radius = 7.5600000000000005
+                double radius = 7.56
             }
 
             def Cylinder "Cap" (
@@ -147,7 +148,7 @@ def Xform "World"
 
         def Xform "Pillar_02"
         {
-            double3 xformOp:translate = (7.34788079488412e-15, 57, 120)
+            double3 xformOp:translate = (0, 57, 120)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
             def Cylinder "Shaft" (
@@ -167,7 +168,7 @@ def Xform "World"
                 uniform token axis = "Y"
                 double height = 4
                 rel material:binding = </World/Materials/M_NeonCyan>
-                double radius = 7.5600000000000005
+                double radius = 7.56
             }
 
             def Cylinder "Cap" (
@@ -185,7 +186,7 @@ def Xform "World"
 
         def Xform "Pillar_03"
         {
-            double3 xformOp:translate = (-84.85281374238569, 57, 84.8528137423857)
+            double3 xformOp:translate = (-84.852814, 57, 84.852814)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
             def Cylinder "Shaft" (
@@ -205,7 +206,7 @@ def Xform "World"
                 uniform token axis = "Y"
                 double height = 4
                 rel material:binding = </World/Materials/M_NeonOrange>
-                double radius = 7.5600000000000005
+                double radius = 7.56
             }
 
             def Cylinder "Cap" (
@@ -223,7 +224,7 @@ def Xform "World"
 
         def Xform "Pillar_04"
         {
-            double3 xformOp:translate = (-120, 57, 1.469576158976824e-14)
+            double3 xformOp:translate = (-120, 57, 0)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
             def Cylinder "Shaft" (
@@ -243,7 +244,7 @@ def Xform "World"
                 uniform token axis = "Y"
                 double height = 4
                 rel material:binding = </World/Materials/M_NeonCyan>
-                double radius = 7.5600000000000005
+                double radius = 7.56
             }
 
             def Cylinder "Cap" (
@@ -261,7 +262,7 @@ def Xform "World"
 
         def Xform "Pillar_05"
         {
-            double3 xformOp:translate = (-84.85281374238572, 57, -84.85281374238569)
+            double3 xformOp:translate = (-84.852814, 57, -84.852814)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
             def Cylinder "Shaft" (
@@ -281,7 +282,7 @@ def Xform "World"
                 uniform token axis = "Y"
                 double height = 4
                 rel material:binding = </World/Materials/M_NeonOrange>
-                double radius = 7.5600000000000005
+                double radius = 7.56
             }
 
             def Cylinder "Cap" (
@@ -299,7 +300,7 @@ def Xform "World"
 
         def Xform "Pillar_06"
         {
-            double3 xformOp:translate = (-2.2043642384652355e-14, 57, -120)
+            double3 xformOp:translate = (0, 57, -120)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
             def Cylinder "Shaft" (
@@ -319,7 +320,7 @@ def Xform "World"
                 uniform token axis = "Y"
                 double height = 4
                 rel material:binding = </World/Materials/M_NeonCyan>
-                double radius = 7.5600000000000005
+                double radius = 7.56
             }
 
             def Cylinder "Cap" (
@@ -337,7 +338,7 @@ def Xform "World"
 
         def Xform "Pillar_07"
         {
-            double3 xformOp:translate = (84.85281374238568, 57, -84.85281374238572)
+            double3 xformOp:translate = (84.852814, 57, -84.852814)
             uniform token[] xformOpOrder = ["xformOp:translate"]
 
             def Cylinder "Shaft" (
@@ -357,7 +358,7 @@ def Xform "World"
                 uniform token axis = "Y"
                 double height = 4
                 rel material:binding = </World/Materials/M_NeonOrange>
-                double radius = 7.5600000000000005
+                double radius = 7.56
             }
 
             def Cylinder "Cap" (
@@ -520,7 +521,7 @@ def Xform "World"
         {
             rel material:binding = </World/Materials/M_NeonCyan>
             double radius = 4
-            double3 xformOp:translate = (-24.99999999999999, 74.09297426825682, 43.30127018922194)
+            double3 xformOp:translate = (-25, 74.092974, 43.30127)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -530,7 +531,7 @@ def Xform "World"
         {
             rel material:binding = </World/Materials/M_NeonCyan>
             double radius = 4
-            double3 xformOp:translate = (-25.00000000000002, 57.43197504692072, -43.30127018922192)
+            double3 xformOp:translate = (-25, 57.431975, -43.30127)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
     }

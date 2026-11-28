@@ -19,6 +19,7 @@ from core.openusd.stage_utils import (
     add_dome_light,
     add_distant_light,
     add_ground_plane,
+    save_stage,
 )
 
 __all__ = [
@@ -29,4 +30,5 @@ __all__ = [
     "add_dome_light",
     "add_distant_light",
     "add_ground_plane",
+    "save_stage",
 ]

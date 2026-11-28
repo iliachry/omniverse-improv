@@ -26,6 +26,95 @@ def create_stage(file_path: str, up_axis: str = "Y", meters_per_unit: float = 0.
     return stage
 
 
+#: Decimal places kept for every authored floating-point value. Six decimals is
+#: sub-micron at the repo's centimetre scale, and it absorbs the last-ULP
+#: differences that libm `sin`/`cos` produce across macOS, Linux and Windows.
+CANONICAL_DECIMALS = 6
+
+_VEC_TYPES = (
+    Gf.Vec2d, Gf.Vec2f, Gf.Vec2h, Gf.Vec3d, Gf.Vec3f, Gf.Vec3h, Gf.Vec4d, Gf.Vec4f, Gf.Vec4h,
+)
+_QUAT_TYPES = (Gf.Quatd, Gf.Quatf, Gf.Quath)
+
+
+def canonical_float(value: float, decimals: int = CANONICAL_DECIMALS) -> float:
+    """Round to `decimals` places and fold -0.0 into 0.0 so text output is platform-stable."""
+    r = round(float(value), decimals)
+    return 0.0 if r == 0.0 else r
+
+
+def _canonical_value(value: Any, decimals: int) -> Any:
+    """Return a rounded copy of a float-bearing USD value, or None if the type is not float-based."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, float):
+        return canonical_float(value, decimals)
+    if isinstance(value, _VEC_TYPES):
+        return type(value)(*[canonical_float(c, decimals) for c in value])
+    if isinstance(value, _QUAT_TYPES):
+        im = value.GetImaginary()
+        return type(value)(
+            canonical_float(value.GetReal(), decimals),
+            *[canonical_float(c, decimals) for c in im],
+        )
+    type_name = type(value).__name__
+    if type_name in ("FloatArray", "DoubleArray", "HalfArray"):
+        return type(value)([canonical_float(c, decimals) for c in value])
+    # Vt arrays of floats or float vectors (e.g. Mesh points, extents).
+    if type_name.startswith("Vec") and type_name.endswith("Array") and len(value) > 0:
+        first = value[0]
+        if isinstance(first, float):
+            return type(value)([canonical_float(c, decimals) for c in value])
+        if isinstance(first, _VEC_TYPES):
+            return type(value)([type(first)(*[canonical_float(c, decimals) for c in v]) for v in value])
+    return None
+
+
+def canonicalize_stage(stage: Usd.Stage, decimals: int = CANONICAL_DECIMALS) -> int:
+    """Round authored float values (defaults and time samples) in place: scalars, Gf vectors and
+    quaternions, and Vt float/double/half and float-vector arrays. Matrices are left untouched.
+
+    Returns the number of values rewritten. Running it twice changes nothing (idempotent).
+    """
+    changed = 0
+    for prim in stage.TraverseAll():
+        for attr in prim.GetAuthoredAttributes():
+            if attr.HasAuthoredValue():
+                cur = attr.Get()
+                new = _canonical_value(cur, decimals) if cur is not None else None
+                if new is not None and new != cur:
+                    attr.Set(new)
+                    changed += 1
+            for t in attr.GetTimeSamples():
+                cur = attr.Get(t)
+                new = _canonical_value(cur, decimals) if cur is not None else None
+                if new is not None and new != cur:
+                    attr.Set(new, t)
+                    changed += 1
+    return changed
+
+
+def ensure_default_prim(stage: Usd.Stage, preferred: str = "/World") -> Optional[Usd.Prim]:
+    """Set the stage defaultPrim (required by AR QuickLook and by USD references) if unset."""
+    current = stage.GetDefaultPrim()
+    if current and current.IsValid():
+        return current
+    prim = stage.GetPrimAtPath(preferred)
+    if not prim or not prim.IsValid():
+        roots = [p for p in stage.GetPseudoRoot().GetChildren() if p.IsDefined()]
+        prim = roots[0] if roots else None
+    if prim is not None:
+        stage.SetDefaultPrim(prim)
+    return prim
+
+
+def save_stage(stage: Usd.Stage, decimals: int = CANONICAL_DECIMALS) -> None:
+    """Canonical save used by every generator: defaultPrim + rounded floats, then write."""
+    ensure_default_prim(stage)
+    canonicalize_stage(stage, decimals)
+    stage.GetRootLayer().Save()
+
+
 def setup_physics_scene(
     stage: Usd.Stage,
     scene_path: str = "/World/PhysicsScene",

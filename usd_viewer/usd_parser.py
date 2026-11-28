@@ -242,13 +242,20 @@ def parse_geometry_prim(prim: Usd.Prim, xform_cache: UsdGeom.XformCache) -> Opti
 
     world_tf = xform_cache.GetLocalToWorldTransform(prim)
     trans = world_tf.ExtractTranslation()
-    rot = world_tf.ExtractRotation()
-    angles = rot.Decompose(Gf.Vec3d(1, 0, 0), Gf.Vec3d(0, 1, 0), Gf.Vec3d(0, 0, 1))
-    
+
     # Calculate scale by checking length of basis vectors
     scale_x = Gf.Vec3d(world_tf[0][0], world_tf[0][1], world_tf[0][2]).GetLength()
     scale_y = Gf.Vec3d(world_tf[1][0], world_tf[1][1], world_tf[1][2]).GetLength()
     scale_z = Gf.Vec3d(world_tf[2][0], world_tf[2][1], world_tf[2][2]).GetLength()
+
+    # Strip scale before extracting rotation: ExtractRotation on a non-uniformly scaled
+    # matrix returns a wrong (often identity) rotation, which drew tilted prims flat.
+    rot_only = Gf.Matrix4d(world_tf)
+    for i, s in enumerate((scale_x, scale_y, scale_z)):
+        if s > 1e-12:
+            row = world_tf.GetRow(i)
+            rot_only.SetRow(i, Gf.Vec4d(row[0] / s, row[1] / s, row[2] / s, 0.0))
+    angles = rot_only.ExtractRotation().Decompose(Gf.Vec3d(1, 0, 0), Gf.Vec3d(0, 1, 0), Gf.Vec3d(0, 0, 1))
 
     # Material binding
     bound_material_path = None

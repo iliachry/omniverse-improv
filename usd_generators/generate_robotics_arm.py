@@ -80,7 +80,11 @@ def build_robotics_stage(output_path: str = "output_robotics_arm.usda"):
     cam_xform.AddTranslateOp().Set(Gf.Vec3d(0.0, 120.0, 260.0))
     cam_xform.AddRotateXYZOp().Set(Gf.Vec3d(-14.0, 0.0, 0.0))
 
-    stage.GetRootLayer().Save()
+    try:
+        from usd_generators.utils_usd import save_stage
+    except ImportError:
+        from utils_usd import save_stage
+    save_stage(stage)  # defaultPrim + platform-stable float rounding
     print(f"[OK] Successfully generated 6-DOF Robot Arm Stage: {output_path}")
     return output_path
 

@@ -52,7 +52,11 @@ def build_block_tower_stage(output_path: str = "output_block_tower.usda"):
     cam_xform.AddTranslateOp().Set(Gf.Vec3d(120.0, 160.0, 240.0))
     cam_xform.AddRotateXYZOp().Set(Gf.Vec3d(-20.0, 25.0, 0.0))
 
-    stage.GetRootLayer().Save()
+    try:
+        from usd_generators.utils_usd import save_stage
+    except ImportError:
+        from utils_usd import save_stage
+    save_stage(stage)  # defaultPrim + platform-stable float rounding
     print(f"[OK] Successfully generated Destructible Block Tower Stage: {output_path}")
     return output_path
 

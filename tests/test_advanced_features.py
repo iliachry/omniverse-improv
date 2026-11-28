@@ -4,6 +4,8 @@ Automated Test Suite for Advanced Features:
 - Prompt-to-USD Natural Language Procedural Generation
 - YOLOv8 & COCO Synthetic Dataset Exporter
 - Industrial Warehouse Digital Twin Generator
+
+Feature catalog (docs/FEATURE_CATALOG.md): FEAT-12 (YOLO/COCO dataset export), FEAT-14 (6-DOF IK), FEAT-17 (prompt-to-USD, warehouse twin).
 """
 
 import json

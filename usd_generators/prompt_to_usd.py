@@ -208,7 +208,11 @@ def generate_usd_from_prompt(prompt: str, output_path: str = "output_prompt_gene
     cam_xform.AddTranslateOp().Set(Gf.Vec3d(0.0, 160.0, 360.0))
     cam_xform.AddRotateXYZOp().Set(Gf.Vec3d(-18.0, 0.0, 0.0))
 
-    stage.GetRootLayer().Save()
+    try:
+        from usd_generators.utils_usd import save_stage
+    except ImportError:
+        from utils_usd import save_stage
+    save_stage(stage)  # defaultPrim + platform-stable float rounding
     print(f"[OK] Prompt Stage successfully saved to: {output_path}")
     return output_path
 

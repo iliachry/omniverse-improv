@@ -164,7 +164,11 @@ def build_physics_playground(output_path: str = "output_physics_playground.usda"
     cam_xform.AddRotateXYZOp().Set(Gf.Vec3d(-25.0, 18.0, 0.0))
 
     # Save to disk
-    stage.GetRootLayer().Save()
+    try:
+        from usd_generators.utils_usd import save_stage
+    except ImportError:
+        from utils_usd import save_stage
+    save_stage(stage)  # defaultPrim + platform-stable float rounding
     print(f"[OK] Successfully generated Kinetic Physics Playground: {output_path}")
     print(f"    - Elements: Ramp + Heavy Trigger Sphere + {domino_count} Dominoes + {pyramid_levels}-Level Pyramid")
     return output_path

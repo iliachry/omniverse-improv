@@ -503,16 +503,24 @@ def build_bim_cesium_stage(
                 psets={
                     "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV",
                     "Pset_SolarDevice:NominalPower": "580 Wp",
-                    "Pset_SolarDevice:TiltAngle": 30.0,
+                    "Pset_SolarDevice:TiltAngle": 25.0,
                     "Pset_SolarDevice:Azimuth": 180.0
                 }
             )
-            # Tilt 25 degrees toward south (+Z)
+            # Tilt 25 degrees toward south (+Z). The rotation must sit between translate
+            # and scale: [translate, scale, rotateX] shears a non-uniformly scaled box.
             xform = UsdGeom.Xformable(panel.GetPrim())
-            xform.AddRotateXOp().Set(-25.0)
+            translate_op, scale_op = xform.GetOrderedXformOps()
+            tilt_op = xform.AddRotateXOp()
+            tilt_op.Set(-25.0)
+            xform.SetXformOpOrder([translate_op, tilt_op, scale_op])
 
     # Save stage
-    stage.GetRootLayer().Save()
+    try:
+        from usd_generators.utils_usd import save_stage
+    except ImportError:
+        from utils_usd import save_stage
+    save_stage(stage)  # defaultPrim + platform-stable float rounding
     print(f"[OK] BIM Cesium Stage generated successfully: {output_path}")
     return output_path
 

@@ -189,7 +189,11 @@ def build_warehouse_digital_twin(output_path: str = "output_warehouse_digital_tw
     cam_xform.AddTranslateOp().Set(Gf.Vec3d(280.0, 220.0, 290.0))
     cam_xform.AddRotateXYZOp().Set(Gf.Vec3d(-24.0, 42.0, 0.0))
 
-    stage.GetRootLayer().Save()
+    try:
+        from usd_generators.utils_usd import save_stage
+    except ImportError:
+        from utils_usd import save_stage
+    save_stage(stage)  # defaultPrim + platform-stable float rounding
     print(f"[OK] Industrial Warehouse Stage saved successfully to: {output_path}")
     return output_path
 

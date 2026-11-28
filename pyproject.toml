@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omni-improv-starter"
-version = "1.0.0"
+version = "1.2.0"
 description = "Comprehensive NVIDIA Omniverse & OpenUSD Starter Template"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,11 +13,17 @@ dependencies = [
     "numpy>=1.24.0",
 ]
 
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+]
+
 [tool.setuptools.packages.find]
 where = ["exts/omni.improv.starter", "usd_generators", "replicator", "robotics"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-norecursedirs = ["kit-app-template", ".venv", "build", "dist", ".git"]
+norecursedirs = ["kit-app-template", ".venv", "build", "dist", ".git", ".hypothesis", "node_modules"]
 addopts = "-v"

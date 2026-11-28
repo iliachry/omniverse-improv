@@ -1,5 +1,6 @@
 #usda 1.0
 (
+    defaultPrim = "World"
     metersPerUnit = 0.01
     upAxis = "Y"
 )
@@ -139,7 +140,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (138.5640646055102, 40, 79.99999999999999)
+            double3 xformOp:translate = (138.564065, 40, 80)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -151,7 +152,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (138.5640646055102, 82, 79.99999999999999)
+            double3 xformOp:translate = (138.564065, 82, 80)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -163,7 +164,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (80.00000000000001, 40, 138.56406460551017)
+            double3 xformOp:translate = (80, 40, 138.564065)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -175,7 +176,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (80.00000000000001, 82, 138.56406460551017)
+            double3 xformOp:translate = (80, 82, 138.564065)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -187,7 +188,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (9.797174393178826e-15, 40, 160)
+            double3 xformOp:translate = (0, 40, 160)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -199,7 +200,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (9.797174393178826e-15, 82, 160)
+            double3 xformOp:translate = (0, 82, 160)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -211,7 +212,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (-79.99999999999997, 40, 138.5640646055102)
+            double3 xformOp:translate = (-80, 40, 138.564065)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -223,7 +224,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (-79.99999999999997, 82, 138.5640646055102)
+            double3 xformOp:translate = (-80, 82, 138.564065)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -235,7 +236,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (-138.5640646055102, 40, 79.99999999999999)
+            double3 xformOp:translate = (-138.564065, 40, 80)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -247,7 +248,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (-138.5640646055102, 82, 79.99999999999999)
+            double3 xformOp:translate = (-138.564065, 82, 80)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -259,7 +260,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (-160, 40, 1.9594348786357652e-14)
+            double3 xformOp:translate = (-160, 40, 0)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -271,7 +272,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (-160, 82, 1.9594348786357652e-14)
+            double3 xformOp:translate = (-160, 82, 0)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -283,7 +284,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (-138.56406460551023, 40, -79.99999999999996)
+            double3 xformOp:translate = (-138.564065, 40, -80)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -295,7 +296,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (-138.56406460551023, 82, -79.99999999999996)
+            double3 xformOp:translate = (-138.564065, 82, -80)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -307,7 +308,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (-80.00000000000007, 40, -138.56406460551014)
+            double3 xformOp:translate = (-80, 40, -138.564065)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -319,7 +320,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (-80.00000000000007, 82, -138.56406460551014)
+            double3 xformOp:translate = (-80, 82, -138.564065)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -331,7 +332,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (-2.9391523179536473e-14, 40, -160)
+            double3 xformOp:translate = (0, 40, -160)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -343,7 +344,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (-2.9391523179536473e-14, 82, -160)
+            double3 xformOp:translate = (0, 82, -160)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -355,7 +356,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (80.00000000000001, 40, -138.56406460551017)
+            double3 xformOp:translate = (80, 40, -138.564065)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -367,7 +368,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (80.00000000000001, 82, -138.56406460551017)
+            double3 xformOp:translate = (80, 82, -138.564065)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -379,7 +380,7 @@ def Xform "World"
             double height = 80
             rel material:binding = </World/Materials/M_Base>
             double radius = 8
-            double3 xformOp:translate = (138.56406460551014, 40, -80.00000000000007)
+            double3 xformOp:translate = (138.564065, 40, -80)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 
@@ -391,7 +392,7 @@ def Xform "World"
             double height = 4
             rel material:binding = </World/Materials/M_Glow>
             double radius = 9
-            double3 xformOp:translate = (138.56406460551014, 82, -80.00000000000007)
+            double3 xformOp:translate = (138.564065, 82, -80)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
 

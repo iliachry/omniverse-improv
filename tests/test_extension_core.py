@@ -1,6 +1,8 @@
 """
 Automated Test Suite for Omniverse Kit Extension Core Logic.
 Validates StageBuilder and PhysicsHelper operations in standalone OpenUSD mode.
+
+Feature catalog (docs/FEATURE_CATALOG.md): FEAT-16 (Kit extension stage builder and physics helper).
 """
 
 import os

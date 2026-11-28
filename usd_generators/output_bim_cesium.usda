@@ -1,5 +1,6 @@
 #usda 1.0
 (
+    defaultPrim = "World"
     metersPerUnit = 0.01
     upAxis = "Y"
 )
@@ -1486,7 +1487,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1495,7 +1496,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (-400, 1215, -150)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R1_P2" (
@@ -1508,7 +1509,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1517,7 +1518,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (-80, 1215, -150)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R1_P3" (
@@ -1530,7 +1531,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1539,7 +1540,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (240, 1215, -150)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R1_P4" (
@@ -1552,7 +1553,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1561,7 +1562,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (560, 1215, -150)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R2_P1" (
@@ -1574,7 +1575,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1583,7 +1584,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (-400, 1215, 150)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R2_P2" (
@@ -1596,7 +1597,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1605,7 +1606,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (-80, 1215, 150)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R2_P3" (
@@ -1618,7 +1619,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1627,7 +1628,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (240, 1215, 150)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R2_P4" (
@@ -1640,7 +1641,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1649,7 +1650,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (560, 1215, 150)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R3_P1" (
@@ -1662,7 +1663,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1671,7 +1672,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (-400, 1215, 450)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R3_P2" (
@@ -1684,7 +1685,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1693,7 +1694,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (-80, 1215, 450)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R3_P3" (
@@ -1706,7 +1707,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1715,7 +1716,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (240, 1215, 450)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
 
                 def Cube "SolarArray_R3_P4" (
@@ -1728,7 +1729,7 @@ def Xform "World"
                     custom string bim:phase = "Phase 6: Interior Fit-out & Commissioning"
                     custom float bim:pset:Pset_SolarDevice:Azimuth = 180
                     custom string bim:pset:Pset_SolarDevice:NominalPower = "580 Wp"
-                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 30
+                    custom float bim:pset:Pset_SolarDevice:TiltAngle = 25
                     custom string bim:pset:Pset_SolarDevice:Type = "Monocrystalline Bifacial PV"
                     custom string bim:storey = "Storey_03_Rooftop"
                     rel material:binding = </World/Materials/SolarPV>
@@ -1737,7 +1738,7 @@ def Xform "World"
                     float xformOp:rotateX = -25
                     float3 xformOp:scale = (280, 12, 160)
                     double3 xformOp:translate = (560, 1215, 450)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale", "xformOp:rotateX"]
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX", "xformOp:scale"]
                 }
             }
         }

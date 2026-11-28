@@ -6,6 +6,8 @@ Validates:
 3. BIM Property Sets (Psets) authoring and serialization.
 4. OGC 3D Tiles 1.0 / 1.1 exporter and WGS84 bounding region calculations.
 5. USD WebGL parser extraction of Cesium georeferences and BIM summaries.
+
+Feature catalog (docs/FEATURE_CATALOG.md): FEAT-09 (clash detection), FEAT-10 (4D phasing schedule), FEAT-11 (Cesium georeference + OGC 3D Tiles).
 """
 
 import json

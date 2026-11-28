@@ -1,5 +1,6 @@
 #usda 1.0
 (
+    defaultPrim = "World"
     metersPerUnit = 0.01
     upAxis = "Y"
 )
@@ -181,7 +182,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -29.322145
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (-8, 11, 6.828161270564489)
+                double3 xformOp:translate = (-8, 11, 6.828161)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -197,7 +198,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -27.883005
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (4, 11, 13.393920132778142)
+                double3 xformOp:translate = (4, 11, 13.39392)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -213,7 +214,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -25.462442
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (16, 11, 19.444958155686077)
+                double3 xformOp:translate = (16, 11, 19.444958)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -229,7 +230,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -22.0455
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (28, 11, 24.74873734152916)
+                double3 xformOp:translate = (28, 11, 24.748737)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -245,7 +246,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -17.649374
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (40, 11, 29.101436430589082)
+                double3 xformOp:translate = (40, 11, 29.101436)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -261,7 +262,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -12.361367
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (52, 11, 32.335783637895034)
+                double3 xformOp:translate = (52, 11, 32.335784)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -275,9 +276,9 @@ def Xform "World"
                 float physics:density = 1100
                 bool physics:rigidBodyEnabled = 1
                 double size = 1
-                float xformOp:rotateY = -6.3749638
+                float xformOp:rotateY = -6.374964
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (64, 11, 34.32748481411306)
+                double3 xformOp:translate = (64, 11, 34.327485)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -291,7 +292,7 @@ def Xform "World"
                 float physics:density = 1100
                 bool physics:rigidBodyEnabled = 1
                 double size = 1
-                float xformOp:rotateY = -2.009186e-15
+                float xformOp:rotateY = 0
                 float3 xformOp:scale = (3.5, 22, 11)
                 double3 xformOp:translate = (76, 11, 35)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
@@ -307,9 +308,9 @@ def Xform "World"
                 float physics:density = 1100
                 bool physics:rigidBodyEnabled = 1
                 double size = 1
-                float xformOp:rotateY = 6.3749638
+                float xformOp:rotateY = 6.374964
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (88, 11, 34.32748481411306)
+                double3 xformOp:translate = (88, 11, 34.327485)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -325,7 +326,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 12.361367
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (100, 11, 32.335783637895034)
+                double3 xformOp:translate = (100, 11, 32.335784)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -341,7 +342,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 17.649374
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (112, 11, 29.10143643058909)
+                double3 xformOp:translate = (112, 11, 29.101436)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -357,7 +358,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 22.0455
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (124, 11, 24.748737341529164)
+                double3 xformOp:translate = (124, 11, 24.748737)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -373,7 +374,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 25.462442
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (136, 11, 19.444958155686077)
+                double3 xformOp:translate = (136, 11, 19.444958)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -389,7 +390,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 27.883005
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (148, 11, 13.393920132778145)
+                double3 xformOp:translate = (148, 11, 13.39392)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -405,7 +406,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 29.322145
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (160, 11, 6.828161270564501)
+                double3 xformOp:translate = (160, 11, 6.828161)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -421,7 +422,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 29.79917
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (172, 11, 4.2862637970157365e-15)
+                double3 xformOp:translate = (172, 11, 0)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -437,7 +438,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 29.322145
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (184, 11, -6.828161270564492)
+                double3 xformOp:translate = (184, 11, -6.828161)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -453,7 +454,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 27.883005
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (196, 11, -13.393920132778138)
+                double3 xformOp:translate = (196, 11, -13.39392)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -469,7 +470,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 25.462442
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (208, 11, -19.44495815568607)
+                double3 xformOp:translate = (208, 11, -19.444958)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -485,7 +486,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 22.0455
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (220, 11, -24.74873734152916)
+                double3 xformOp:translate = (220, 11, -24.748737)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -501,7 +502,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 17.649374
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (232, 11, -29.101436430589082)
+                double3 xformOp:translate = (232, 11, -29.101436)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -517,7 +518,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = 12.361367
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (244, 11, -32.33578363789503)
+                double3 xformOp:translate = (244, 11, -32.335784)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -531,9 +532,9 @@ def Xform "World"
                 float physics:density = 1100
                 bool physics:rigidBodyEnabled = 1
                 double size = 1
-                float xformOp:rotateY = 6.3749638
+                float xformOp:rotateY = 6.374964
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (256, 11, -34.32748481411306)
+                double3 xformOp:translate = (256, 11, -34.327485)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -547,7 +548,7 @@ def Xform "World"
                 float physics:density = 1100
                 bool physics:rigidBodyEnabled = 1
                 double size = 1
-                float xformOp:rotateY = 6.0275585e-15
+                float xformOp:rotateY = 0
                 float3 xformOp:scale = (3.5, 22, 11)
                 double3 xformOp:translate = (268, 11, -35)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
@@ -563,9 +564,9 @@ def Xform "World"
                 float physics:density = 1100
                 bool physics:rigidBodyEnabled = 1
                 double size = 1
-                float xformOp:rotateY = -6.3749638
+                float xformOp:rotateY = -6.374964
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (280, 11, -34.32748481411306)
+                double3 xformOp:translate = (280, 11, -34.327485)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -581,7 +582,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -12.361367
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (292, 11, -32.335783637895034)
+                double3 xformOp:translate = (292, 11, -32.335784)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -597,7 +598,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -17.649374
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (304, 11, -29.10143643058909)
+                double3 xformOp:translate = (304, 11, -29.101436)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -613,7 +614,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -22.0455
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (316, 11, -24.748737341529168)
+                double3 xformOp:translate = (316, 11, -24.748737)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -629,7 +630,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -25.462442
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (328, 11, -19.444958155686077)
+                double3 xformOp:translate = (328, 11, -19.444958)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -645,7 +646,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -27.883005
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (340, 11, -13.393920132778163)
+                double3 xformOp:translate = (340, 11, -13.39392)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
 
@@ -661,7 +662,7 @@ def Xform "World"
                 double size = 1
                 float xformOp:rotateY = -29.322145
                 float3 xformOp:scale = (3.5, 22, 11)
-                double3 xformOp:translate = (352, 11, -6.828161270564506)
+                double3 xformOp:translate = (352, 11, -6.828161)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY", "xformOp:scale"]
             }
         }
@@ -678,7 +679,7 @@ def Xform "World"
                 float physics:density = 500
                 bool physics:rigidBodyEnabled = 1
                 double size = 13.44
-                double3 xformOp:translate = (384, 7, -29.400000000000002)
+                double3 xformOp:translate = (384, 7, -29.4)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 
@@ -692,7 +693,7 @@ def Xform "World"
                 float physics:density = 500
                 bool physics:rigidBodyEnabled = 1
                 double size = 13.44
-                double3 xformOp:translate = (384, 7, -14.700000000000001)
+                double3 xformOp:translate = (384, 7, -14.7)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 
@@ -734,7 +735,7 @@ def Xform "World"
                 float physics:density = 500
                 bool physics:rigidBodyEnabled = 1
                 double size = 13.44
-                double3 xformOp:translate = (384, 7, 29.400000000000002)
+                double3 xformOp:translate = (384, 7, 29.4)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 
@@ -776,7 +777,7 @@ def Xform "World"
                 float physics:density = 500
                 bool physics:rigidBodyEnabled = 1
                 double size = 13.44
-                double3 xformOp:translate = (384, 21, 7.350000000000001)
+                double3 xformOp:translate = (384, 21, 7.35)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 
@@ -804,7 +805,7 @@ def Xform "World"
                 float physics:density = 500
                 bool physics:rigidBodyEnabled = 1
                 double size = 13.44
-                double3 xformOp:translate = (384, 35, -14.700000000000001)
+                double3 xformOp:translate = (384, 35, -14.7)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 
@@ -832,7 +833,7 @@ def Xform "World"
                 float physics:density = 500
                 bool physics:rigidBodyEnabled = 1
                 double size = 13.44
-                double3 xformOp:translate = (384, 35, 14.700000000000001)
+                double3 xformOp:translate = (384, 35, 14.7)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 
@@ -846,7 +847,7 @@ def Xform "World"
                 float physics:density = 500
                 bool physics:rigidBodyEnabled = 1
                 double size = 13.44
-                double3 xformOp:translate = (384, 49, -7.3500000000000005)
+                double3 xformOp:translate = (384, 49, -7.35)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 
@@ -860,7 +861,7 @@ def Xform "World"
                 float physics:density = 500
                 bool physics:rigidBodyEnabled = 1
                 double size = 13.44
-                double3 xformOp:translate = (384, 49, 7.3500000000000005)
+                double3 xformOp:translate = (384, 49, 7.35)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 

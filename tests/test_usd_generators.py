@@ -1,6 +1,8 @@
 """
 Automated Test Suite for Standalone OpenUSD Stages and Procedural Generators.
 Validates stage authoring, scene hierarchy, UsdShade materials, and UsdPhysics schemas.
+
+Feature catalog (docs/FEATURE_CATALOG.md): FEAT-13 (stage generators), FEAT-01 (parser JSON the Studio renders).
 """
 
 import os

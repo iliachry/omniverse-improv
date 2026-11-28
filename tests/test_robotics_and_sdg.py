@@ -1,5 +1,7 @@
 """
 Automated Test Suite for 6-DOF Robotics Articulations, Parallel Grippers, SDG and USDZ.
+
+Feature catalog (docs/FEATURE_CATALOG.md): FEAT-14 (articulated robot), FEAT-15 (USDZ packaging).
 """
 
 import os
