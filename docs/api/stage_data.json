@@ -6263,14 +6263,14 @@
           -150.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6279,10 +6279,10 @@
           -400.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           -150.0,
           0.0,
@@ -6310,7 +6310,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6326,14 +6326,14 @@
           -150.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6342,10 +6342,10 @@
           -80.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           -150.0,
           0.0,
@@ -6373,7 +6373,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6389,14 +6389,14 @@
           -150.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6405,10 +6405,10 @@
           240.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           -150.0,
           0.0,
@@ -6436,7 +6436,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6452,14 +6452,14 @@
           -150.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6468,10 +6468,10 @@
           560.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           -150.0,
           0.0,
@@ -6499,7 +6499,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6515,14 +6515,14 @@
           150.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6531,10 +6531,10 @@
           -400.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           150.0,
           0.0,
@@ -6562,7 +6562,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6578,14 +6578,14 @@
           150.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6594,10 +6594,10 @@
           -80.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           150.0,
           0.0,
@@ -6625,7 +6625,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6641,14 +6641,14 @@
           150.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6657,10 +6657,10 @@
           240.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           150.0,
           0.0,
@@ -6688,7 +6688,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6704,14 +6704,14 @@
           150.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6720,10 +6720,10 @@
           560.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           150.0,
           0.0,
@@ -6751,7 +6751,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6767,14 +6767,14 @@
           450.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6783,10 +6783,10 @@
           -400.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           450.0,
           0.0,
@@ -6814,7 +6814,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6830,14 +6830,14 @@
           450.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6846,10 +6846,10 @@
           -80.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           450.0,
           0.0,
@@ -6877,7 +6877,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6893,14 +6893,14 @@
           450.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6909,10 +6909,10 @@
           240.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           450.0,
           0.0,
@@ -6940,7 +6940,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -6956,14 +6956,14 @@
           450.0
         ],
         "rotation": [
-          0.0,
+          -25.0,
           0.0,
           0.0
         ],
         "scale": [
           280.0,
-          68.48795,
-          145.0979
+          12.0,
+          160.0
         ],
         "matrix": [
           280.0,
@@ -6972,10 +6972,10 @@
           560.0,
           0.0,
           10.875693,
-          5.071419,
+          67.618922,
           1215.0,
           0.0,
-          -67.618922,
+          -5.071419,
           145.009246,
           450.0,
           0.0,
@@ -7003,7 +7003,7 @@
           "psets": {
             "Pset_SolarDevice:Azimuth": 180.0,
             "Pset_SolarDevice:NominalPower": "580 Wp",
-            "Pset_SolarDevice:TiltAngle": 30.0,
+            "Pset_SolarDevice:TiltAngle": 25.0,
             "Pset_SolarDevice:Type": "Monocrystalline Bifacial PV"
           }
         },
@@ -10201,7 +10201,7 @@
         "rotation": [
           0.0,
           0.0,
-          0.0
+          -18.0
         ],
         "scale": [
           120.0,
@@ -10302,7 +10302,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -29.79917,
           0.0
         ],
         "scale": [
@@ -10353,7 +10353,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -29.322145,
           0.0
         ],
         "scale": [
@@ -10404,7 +10404,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -27.883005,
           0.0
         ],
         "scale": [
@@ -10455,7 +10455,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -25.462442,
           0.0
         ],
         "scale": [
@@ -10506,7 +10506,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -22.0455,
           0.0
         ],
         "scale": [
@@ -10557,7 +10557,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -17.649374,
           0.0
         ],
         "scale": [
@@ -10608,7 +10608,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -12.361367,
           0.0
         ],
         "scale": [
@@ -10659,7 +10659,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -6.374964,
           0.0
         ],
         "scale": [
@@ -10670,7 +10670,7 @@
         "matrix": [
           3.478358,
           0.0,
-          -1.221381,
+          -1.221382,
           64.0,
           0.0,
           22.0,
@@ -10761,7 +10761,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          6.374964,
           0.0
         ],
         "scale": [
@@ -10772,7 +10772,7 @@
         "matrix": [
           3.478358,
           0.0,
-          1.221381,
+          1.221382,
           88.0,
           0.0,
           22.0,
@@ -10812,7 +10812,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          12.361367,
           0.0
         ],
         "scale": [
@@ -10863,7 +10863,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          17.649374,
           0.0
         ],
         "scale": [
@@ -10914,7 +10914,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          22.0455,
           0.0
         ],
         "scale": [
@@ -10965,7 +10965,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          25.462442,
           0.0
         ],
         "scale": [
@@ -11016,7 +11016,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          27.883005,
           0.0
         ],
         "scale": [
@@ -11067,7 +11067,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          29.322145,
           0.0
         ],
         "scale": [
@@ -11118,7 +11118,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          29.79917,
           0.0
         ],
         "scale": [
@@ -11169,7 +11169,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          29.322145,
           0.0
         ],
         "scale": [
@@ -11220,7 +11220,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          27.883005,
           0.0
         ],
         "scale": [
@@ -11271,7 +11271,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          25.462442,
           0.0
         ],
         "scale": [
@@ -11322,7 +11322,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          22.0455,
           0.0
         ],
         "scale": [
@@ -11373,7 +11373,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          17.649374,
           0.0
         ],
         "scale": [
@@ -11424,7 +11424,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          12.361367,
           0.0
         ],
         "scale": [
@@ -11475,7 +11475,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          6.374964,
           0.0
         ],
         "scale": [
@@ -11486,7 +11486,7 @@
         "matrix": [
           3.478358,
           0.0,
-          1.221381,
+          1.221382,
           256.0,
           0.0,
           22.0,
@@ -11577,7 +11577,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -6.374964,
           0.0
         ],
         "scale": [
@@ -11588,7 +11588,7 @@
         "matrix": [
           3.478358,
           0.0,
-          -1.221381,
+          -1.221382,
           280.0,
           0.0,
           22.0,
@@ -11628,7 +11628,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -12.361367,
           0.0
         ],
         "scale": [
@@ -11679,7 +11679,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -17.649374,
           0.0
         ],
         "scale": [
@@ -11730,7 +11730,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -22.0455,
           0.0
         ],
         "scale": [
@@ -11781,7 +11781,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -25.462442,
           0.0
         ],
         "scale": [
@@ -11832,7 +11832,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -27.883005,
           0.0
         ],
         "scale": [
@@ -11883,7 +11883,7 @@
         ],
         "rotation": [
           0.0,
-          0.0,
+          -29.322145,
           0.0
         ],
         "scale": [
@@ -13743,7 +13743,7 @@
         ],
         "materialPath": "/World/Materials/M_NeonCyan",
         "geomProps": {
-          "radius": 7.5600000000000005,
+          "radius": 7.56,
           "height": 4.0,
           "axis": "Y"
         },
@@ -13902,7 +13902,7 @@
         ],
         "materialPath": "/World/Materials/M_NeonOrange",
         "geomProps": {
-          "radius": 7.5600000000000005,
+          "radius": 7.56,
           "height": 4.0,
           "axis": "Y"
         },
@@ -14061,7 +14061,7 @@
         ],
         "materialPath": "/World/Materials/M_NeonCyan",
         "geomProps": {
-          "radius": 7.5600000000000005,
+          "radius": 7.56,
           "height": 4.0,
           "axis": "Y"
         },
@@ -14220,7 +14220,7 @@
         ],
         "materialPath": "/World/Materials/M_NeonOrange",
         "geomProps": {
-          "radius": 7.5600000000000005,
+          "radius": 7.56,
           "height": 4.0,
           "axis": "Y"
         },
@@ -14379,7 +14379,7 @@
         ],
         "materialPath": "/World/Materials/M_NeonCyan",
         "geomProps": {
-          "radius": 7.5600000000000005,
+          "radius": 7.56,
           "height": 4.0,
           "axis": "Y"
         },
@@ -14538,7 +14538,7 @@
         ],
         "materialPath": "/World/Materials/M_NeonOrange",
         "geomProps": {
-          "radius": 7.5600000000000005,
+          "radius": 7.56,
           "height": 4.0,
           "axis": "Y"
         },
@@ -14697,7 +14697,7 @@
         ],
         "materialPath": "/World/Materials/M_NeonCyan",
         "geomProps": {
-          "radius": 7.5600000000000005,
+          "radius": 7.56,
           "height": 4.0,
           "axis": "Y"
         },
@@ -14856,7 +14856,7 @@
         ],
         "materialPath": "/World/Materials/M_NeonOrange",
         "geomProps": {
-          "radius": 7.5600000000000005,
+          "radius": 7.56,
           "height": 4.0,
           "axis": "Y"
         },

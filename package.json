@@ -1,10 +1,16 @@
 {
   "name": "omniverse-improv",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Production-grade NVIDIA Omniverse Kit, OpenUSD, WebGL 3D Studio, and Synthetic Data (SDG) starter repository",
   "type": "module",
   "private": true,
   "scripts": {
-    "check": "node -c usd_viewer/static/js/main.js"
+    "check": "node --check usd_viewer/static/js/main.js",
+    "test:e2e": "node e2e/studio.spec.mjs --no-video",
+    "record:walkthrough": "scripts/render_walkthrough.sh",
+    "vendor": "scripts/vendor_web_deps.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }

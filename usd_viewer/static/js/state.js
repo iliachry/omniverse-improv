@@ -1,78 +1,66 @@
 /**
- * Centralized Application State Store.
- * Holds reactive states for Three.js, Cesium, Physics, BIM Filters, Clashes, and 4D Phasing.
+ * Centralized application state shared by every Studio module.
  */
 
 export const appState = {
-  // USD Stage Data & Hierarchy
+  // USD stage data (usd_parser.py JSON) and the scene built from it
   stageData: null,
   currentStagePath: "",
-
-  // Three.js Scene Engine
   scene: null,
   camera: null,
   renderer: null,
+  rendererBackend: "",
   controls: null,
-  scenePrims: new Map(), // path -> THREE.Mesh
-  materialsMap: new Map(), // path -> THREE.MeshPhysicalMaterial
+  scenePrims: new Map(), // prim path -> THREE.Mesh
+  initialTransforms: new Map(), // prim path -> { pos, quat }
   selectedPrimPath: null,
   highlightBox: null,
   gridHelper: null,
-  axesHelper: null,
   dirSunLight: null,
-
-  // Performance / Stats
-  frameCount: 0,
-  lastFpsTime: performance.now(),
-  fps: 60,
   currentShadingMode: "pbr",
 
-  // Physics Simulation (Cannon.js)
-  physicsWorld: null,
-  physicsBodies: new Map(), // path -> CANNON.Body
-  initialTransforms: new Map(), // path -> { pos: THREE.Vector3, quat: THREE.Quaternion }
-  isSimulating: false,
-  physicsTimeStep: 1 / 60,
-  gravityMagnitude: 9.81,
+  // FPS readout
+  frameCount: 0,
+  lastFpsTime: performance.now(),
 
-  // Synthetic Data (SDG)
+  // Physics (Rapier, loaded on first use)
+  physics: null, // { RAPIER, world, bodies: Map<path, RigidBody>, scale }
+  isSimulating: false,
+  gravityMagnitude: 9.81,
+  physicsPreset: "default",
+  physicsSteps: 0,
+
+  // Synthetic data viewer
   sdgData: null,
   currentSdgFrameIdx: 0,
-  cachedImages: new Map(),
 
-  // BIM & Storey Filters
+  // BIM filters
   activeStoreyFilter: "ALL",
-  activeDisciplines: {
-    Structural: true,
-    Architectural: true,
-    MEP: true
-  },
+  activeDiscipline: "ALL",
   isXRayMode: false,
   solarHour: 12.0,
 
-  // CesiumJS 3D Earth Globe
+  // Cesium globe (loaded on first use)
   cesiumViewer: null,
   isCesiumMode: false,
   cesiumFacilityEntities: [],
 
-  // BIM Clash Detection
+  // Clash detection
   isClashMode: false,
   activeClashes: [],
   activeClashFilter: "ALL",
   selectedClashId: null,
   clashWireframeBox: null,
-  clashHighlightMeshes: new Map(),
 
-  // 4D Construction Phasing
+  // 4D phasing
   is4DMode: false,
-  current4DMonth: 12,
+  current4DMonth: 0,
   is4DPlaying: false,
   play4DSpeed: 2,
   is4DGhostUnbuilt: false,
   play4DInterval: null,
 };
 
-// Bind to window for debugging and inspector hooks
 if (typeof window !== "undefined") {
-  window.appState = appState;
+  window.appState = appState; // exposed for debugging and the Playwright walkthrough
 }

@@ -1,220 +1,100 @@
 /**
- * CesiumJS Live 3D Planetary Earth Globe Engine.
- * Provides keyless WGS84 georeferenced BIM facility rendering,
- * coordinate transformations, and synchronized 4D phasing playback.
+ * CesiumJS globe view of georeferenced BIM stages. CesiumJS (~4 MB) is fetched from
+ * the CDN only when the user presses "Globe", so the Studio's first paint never waits
+ * on it. Imagery is keyless OpenStreetMap.
  */
 
 import { appState } from "../state.js";
 import { selectPrim } from "../core/inspector.js";
 import { applyBimFilters } from "../bim/bim_manager.js";
+import { toast } from "../core/ui.js";
 
-export function initCesiumViewer() {
-  if (appState.cesiumViewer || typeof Cesium === "undefined") return;
+const CESIUM_VERSION = "1.115.0";
+const CESIUM_BASE = `https://cdnjs.cloudflare.com/ajax/libs/cesium/${CESIUM_VERSION}/`;
+let cesiumPromise = null;
 
-  // Keyless open configuration
+function loadCesium() {
+  cesiumPromise ??= new Promise((resolve, reject) => {
+    window.CESIUM_BASE_URL = CESIUM_BASE;
+    const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: `${CESIUM_BASE}Widgets/widgets.css` });
+    const js = Object.assign(document.createElement("script"), { src: `${CESIUM_BASE}Cesium.js` });
+    js.onload = () => resolve(window.Cesium);
+    js.onerror = () => { cesiumPromise = null; reject(new Error("CesiumJS failed to load")); };
+    document.head.append(css, js);
+  });
+  return cesiumPromise;
+}
+
+function initViewer(Cesium) {
+  if (appState.cesiumViewer) return;
   Cesium.Ion.defaultAccessToken = "";
-
-  try {
-    appState.cesiumViewer = new Cesium.Viewer("cesium-container", {
-      baseLayer: new Cesium.ImageryLayer(
-        new Cesium.OpenStreetMapImageryProvider({
-          url: "https://tile.openstreetmap.org/"
-        })
-      ),
-      baseLayerPicker: false,
-      geocoder: false,
-      homeButton: false,
-      infoBox: true,
-      selectionIndicator: true,
-      timeline: false,
-      animation: false,
-      navigationHelpButton: false,
-      sceneModePicker: false
-    });
-
-    // Prim selection in Cesium
-    appState.cesiumViewer.screenSpaceEventHandler.setInputAction((movement) => {
-      const picked = appState.cesiumViewer.scene.pick(movement.position);
-      if (Cesium.defined(picked) && picked.id && picked.id._bimPath) {
-        selectPrim(picked.id._bimPath);
-      }
-    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
-
-  } catch (err) {
-    console.error("CesiumJS initialization error:", err);
-  }
+  appState.cesiumViewer = new Cesium.Viewer("cesium-container", {
+    baseLayer: new Cesium.ImageryLayer(new Cesium.OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/" })),
+    baseLayerPicker: false, geocoder: false, homeButton: false, timeline: false, animation: false,
+    navigationHelpButton: false, sceneModePicker: false, infoBox: false,
+  });
+  appState.cesiumViewer.screenSpaceEventHandler.setInputAction((move) => {
+    const picked = appState.cesiumViewer.scene.pick(move.position);
+    if (picked?.id?._bimPath) selectPrim(picked.id._bimPath);
+  }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 }
 
-export function switchViewMode(mode) {
-  const isCesium = (mode === "cesium");
-  appState.isCesiumMode = isCesium;
-
-  const btnThree = document.getElementById("btn-mode-three");
-  const btnCesium = document.getElementById("btn-mode-cesium");
-  const btnFly = document.getElementById("btn-cesium-flyto");
-  const canvas = document.getElementById("webgl-canvas");
-  const cesiumContainer = document.getElementById("cesium-container");
-
-  if (btnThree) btnThree.classList.toggle("active", !isCesium);
-  if (btnCesium) btnCesium.classList.toggle("active", isCesium);
-  if (btnFly) btnFly.classList.toggle("hidden", !isCesium);
-
-  if (isCesium) {
-    if (canvas) canvas.style.display = "none";
-    if (cesiumContainer) cesiumContainer.classList.remove("hidden");
-    initCesiumViewer();
-    populateCesiumBimFacility();
-    flyCesiumToSite();
-    applyBimFilters();
-  } else {
-    if (canvas) canvas.style.display = "block";
-    if (cesiumContainer) cesiumContainer.classList.add("hidden");
-    applyBimFilters();
-  }
-}
-
-export function populateCesiumBimFacility() {
-  if (!appState.cesiumViewer || typeof Cesium === "undefined" || !appState.stageData) return;
-
-  appState.cesiumFacilityEntities.forEach(ent => appState.cesiumViewer.entities.remove(ent));
+function populate(Cesium) {
+  const v = appState.cesiumViewer;
+  const data = appState.stageData;
+  appState.cesiumFacilityEntities.forEach((e) => v.entities.remove(e));
   appState.cesiumFacilityEntities = [];
+  const { latitude: lat, longitude: lon, height: alt } = data.cesium;
+  const mpu = data.metadata?.metersPerUnit || 0.01;
+  const enu = Cesium.Transforms.eastNorthUpToFixedFrame(Cesium.Cartesian3.fromDegrees(lon, lat, alt));
 
-  const lat = appState.stageData.cesium?.latitude || 37.9753;
-  const lon = appState.stageData.cesium?.longitude || 23.7361;
-  const alt = appState.stageData.cesium?.height || 120.0;
-  const mpu = appState.stageData.metadata?.metersPerUnit || 0.01;
-
-  const centerCartesian = Cesium.Cartesian3.fromDegrees(lon, lat, alt);
-  const enuToFixed = Cesium.Transforms.eastNorthUpToFixedFrame(centerCartesian);
-
-  // Pin badge
-  const pin = appState.cesiumViewer.entities.add({
-    name: "Smart Tech Campus Facility",
-    position: Cesium.Cartesian3.fromDegrees(lon, lat, alt + 26.0),
-    label: {
-      text: `🏛️ BIM Smart Tech Campus\n(${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E)`,
-      font: "bold 13px Inter, sans-serif",
-      fillColor: Cesium.Color.WHITE,
-      outlineColor: Cesium.Color.BLACK,
-      outlineWidth: 3,
-      style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-      pixelOffset: new Cesium.Cartesian2(0, -25),
-      distanceDisplayCondition: new Cesium.DistanceDisplayCondition(80.0, 100000.0)
-    }
+  data.prims.forEach((prim) => {
+    if (prim.type === "Plane" || !prim.bim) return;
+    const [px, py, pz] = prim.position.map((c) => c * mpu);
+    // USD is Y-up (x east, y up, z south-ish); ENU wants (east, north, up).
+    const world = Cesium.Matrix4.multiplyByPoint(enu, new Cesium.Cartesian3(px, -pz, py), new Cesium.Cartesian3());
+    const orientation = Cesium.Transforms.headingPitchRollQuaternion(world, new Cesium.HeadingPitchRoll(0, 0, 0));
+    const g = prim.geomProps || {};
+    const s = prim.scale || [1, 1, 1];
+    const mat = data.materials?.[prim.materialPath];
+    const color = mat ? new Cesium.Color(...mat.diffuseColor, mat.opacity ?? 1) : Cesium.Color.LIGHTGRAY;
+    const shape = prim.type === "Cylinder"
+      ? { cylinder: { length: (g.height ?? 2) * mpu * s[1], topRadius: (g.radius ?? 1) * mpu * s[0], bottomRadius: (g.radius ?? 1) * mpu * s[0], material: color } }
+      : { box: { dimensions: new Cesium.Cartesian3((g.size ?? 2) * mpu * s[0], (g.size ?? 2) * mpu * s[2], (g.size ?? 2) * mpu * s[1]), material: color } };
+    const ent = v.entities.add({ name: prim.name, position: world, orientation, ...shape });
+    ent._bimPath = prim.path;
+    ent._prim = prim;
+    appState.cesiumFacilityEntities.push(ent);
   });
-  appState.cesiumFacilityEntities.push(pin);
-
-  // Granular BIM Prims
-  if (appState.stageData.prims && appState.stageData.prims.length > 0) {
-    appState.stageData.prims.forEach(prim => {
-      if (prim.type === "Plane" || prim.path.includes("ground") || !prim.position) return;
-
-      const px = prim.position[0] * mpu;
-      const py = prim.position[1] * mpu; // USD Y is Up
-      const pz = prim.position[2] * mpu;
-
-      const localEnu = new Cesium.Cartesian3(px, pz, py);
-      const worldPos = Cesium.Matrix4.multiplyByPoint(enuToFixed, localEnu, new Cesium.Cartesian3());
-      const enuMatrix = Cesium.Transforms.eastNorthUpToFixedFrame(worldPos);
-      const rotMat3 = Cesium.Matrix4.getMatrix3(enuMatrix, new Cesium.Matrix3());
-      const orientation = Cesium.Quaternion.fromRotationMatrix(rotMat3);
-
-      const props = prim.geomProps || {};
-      const scale = prim.scale || [1, 1, 1];
-      const baseSize = (props.size || 1.0) * mpu;
-
-      const dimX = Math.max(0.08, baseSize * scale[0]);
-      const dimY = Math.max(0.08, baseSize * scale[2]);
-      const dimZ = Math.max(0.08, baseSize * scale[1]);
-
-      let matColor = Cesium.Color.fromCssColorString("#94a3b8");
-      const mat = (appState.stageData.materials && prim.materialPath) ? appState.stageData.materials[prim.materialPath] : null;
-      if (mat && mat.diffuseColor) {
-        const r = mat.diffuseColor[0];
-        const g = mat.diffuseColor[1];
-        const b = mat.diffuseColor[2];
-        const a = (mat.opacity !== undefined && mat.opacity < 0.99) ? mat.opacity : 1.0;
-        matColor = new Cesium.Color(r, g, b, a);
-      } else if (prim.bim) {
-        if (prim.bim.discipline === "Structural") {
-          matColor = Cesium.Color.fromCssColorString("#64748b");
-        } else if (prim.bim.discipline === "Architectural") {
-          if (prim.name.includes("Glass") || prim.path.includes("Curtain")) {
-            matColor = Cesium.Color.fromCssColorString("#2074a6").withAlpha(0.40);
-          } else {
-            matColor = Cesium.Color.fromCssColorString("#cbd5e1");
-          }
-        } else if (prim.bim.discipline === "MEP") {
-          if (prim.name.includes("Solar") || prim.path.includes("Solar")) {
-            matColor = Cesium.Color.fromCssColorString("#0a192f");
-          } else if (prim.name.includes("Chiller")) {
-            matColor = Cesium.Color.fromCssColorString("#525e75");
-          } else {
-            matColor = Cesium.Color.fromCssColorString("#c2410c");
-          }
-        }
-      }
-
-      if (prim.type === "Cylinder") {
-        const cylRadius = ((props.radius || 0.5) * mpu) * scale[0];
-        const cylHeight = ((props.height || 2.0) * mpu) * scale[1];
-        const isHorizontal = prim.name.includes("Sprinkler") || prim.name.includes("Water") || prim.path.includes("Pipe");
-        let cylOrientation = orientation;
-        if (isHorizontal) {
-          const rotY90 = Cesium.Quaternion.fromAxisAngle(Cesium.Cartesian3.UNIT_Y, Cesium.Math.PI_OVER_TWO);
-          cylOrientation = Cesium.Quaternion.multiply(orientation, rotY90, new Cesium.Quaternion());
-        }
-
-        const ent = appState.cesiumViewer.entities.add({
-          name: prim.name || prim.path,
-          position: worldPos,
-          orientation: cylOrientation,
-          cylinder: {
-            length: Math.max(0.1, cylHeight),
-            topRadius: Math.max(0.05, cylRadius),
-            bottomRadius: Math.max(0.05, cylRadius),
-            material: matColor
-          }
-        });
-        ent._bimPath = prim.path;
-        ent._prim = prim;
-        ent._origMaterial = matColor;
-        appState.cesiumFacilityEntities.push(ent);
-      } else {
-        const ent = appState.cesiumViewer.entities.add({
-          name: prim.name || prim.path,
-          position: worldPos,
-          orientation: orientation,
-          box: {
-            dimensions: new Cesium.Cartesian3(dimX, dimY, dimZ),
-            material: matColor
-          }
-        });
-        ent._bimPath = prim.path;
-        ent._prim = prim;
-        ent._origMaterial = matColor;
-        appState.cesiumFacilityEntities.push(ent);
-      }
-    });
-  }
-
-  applyBimFilters();
 }
 
-export function flyCesiumToSite() {
-  if (!appState.cesiumViewer || typeof Cesium === "undefined") return;
-
-  const lat = appState.stageData?.cesium?.latitude || 37.9753;
-  const lon = appState.stageData?.cesium?.longitude || 23.7361;
-  const alt = appState.stageData?.cesium?.height || 120.0;
-
-  appState.cesiumViewer.camera.flyTo({
-    destination: Cesium.Cartesian3.fromDegrees(lon + 0.00038, lat - 0.00055, alt + 32.0),
-    orientation: {
-      heading: Cesium.Math.toRadians(-28.0),
-      pitch: Cesium.Math.toRadians(-22.0),
-      roll: 0.0
-    },
-    duration: 2.5
-  });
+export async function switchViewMode(mode) {
+  const toGlobe = mode === "cesium";
+  const btn = document.getElementById("btn-mode-cesium");
+  if (toGlobe) {
+    if (!appState.stageData?.cesium) return;
+    try {
+      btn.textContent = "Loading…";
+      const Cesium = await loadCesium();
+      initViewer(Cesium);
+      populate(Cesium);
+      const { latitude, longitude, height } = appState.stageData.cesium;
+      appState.cesiumViewer.camera.flyTo({
+        destination: Cesium.Cartesian3.fromDegrees(longitude + 0.0004, latitude - 0.0006, height + 32),
+        orientation: { heading: Cesium.Math.toRadians(-28), pitch: Cesium.Math.toRadians(-22), roll: 0 },
+        duration: 2,
+      });
+    } catch (err) {
+      console.warn(err);
+      toast("CesiumJS could not be loaded (offline?).");
+      btn.textContent = "Globe";
+      return;
+    }
+  }
+  appState.isCesiumMode = toGlobe;
+  btn.textContent = "Globe";
+  btn.setAttribute("aria-pressed", String(toGlobe));
+  document.getElementById("viewport-canvas").hidden = toGlobe;
+  document.getElementById("cesium-container").hidden = !toGlobe;
+  applyBimFilters();
 }

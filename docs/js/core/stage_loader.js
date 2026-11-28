@@ -1,134 +1,85 @@
 /**
- * OpenUSD Stage Loading & Remote / Static API Client.
+ * Stage list + stage loading. Dual-mode: the static build reads pre-parsed
+ * api/*.json; `python usd_viewer/server.py` serves the same shapes live.
  */
 
 import { appState } from "../state.js";
 import { buildScene } from "./scene_builder.js";
 import { populateOutliner } from "./outliner.js";
+import { selectPrim } from "./inspector.js";
 import { initBimUI } from "../bim/bim_manager.js";
-import { initCesiumViewer, switchViewMode } from "../engines/cesium_engine.js";
+import { toggleClashMode } from "../bim/clash_viewer.js";
+import { toggle4DPhasingMode } from "../bim/phasing_timeline.js";
+import { disposePhysics } from "../engines/physics_engine.js";
+import { switchViewMode } from "../engines/cesium_engine.js";
+import { toast } from "./ui.js";
+
+async function fetchLive(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res.json();
+}
+
+async function fetchJson(staticUrl, liveUrl) {
+  const res = await fetch(staticUrl).catch(() => null);
+  return res?.ok ? res.json() : fetchLive(liveUrl);
+}
+
+let stageCache = null;
 
 export async function fetchStageList() {
   const select = document.getElementById("stage-select");
-  if (!select) return;
-
   try {
-    // Dual-mode relative fetch: local Python API or static GitHub Pages export
-    let res = await fetch("api/stages.json").catch(() => null);
-    if (!res || !res.ok) {
-      res = await fetch("/api/stages");
-    }
-    const stages = await res.json();
-
-    select.innerHTML = "";
-    stages.forEach(stg => {
+    const stages = await fetchJson("api/stages.json", "/api/stages");
+    select.replaceChildren(...stages.map((stg) => {
       const opt = document.createElement("option");
       opt.value = stg.relPath || stg.fullPath;
-      opt.textContent = `${stg.name} (${formatBytes(stg.size)})`;
-      select.appendChild(opt);
-    });
-
-    // Check URL search parameters
-    const urlParams = new URLSearchParams(window.location.search);
-    const stageQuery = urlParams.get("stage");
-
-    if (stageQuery) {
-      const match = Array.from(select.options).find(o => o.value.includes(stageQuery) || o.value.endsWith(stageQuery));
-      if (match) {
-        select.value = match.value;
-      }
-    }
-
-    if (select.value) {
-      loadStage(select.value);
-    }
+      opt.textContent = stg.name.replace(/^output_/, "").replace(/\.usd[acz]?$/, "").replace(/_/g, " ");
+      return opt;
+    }));
+    const wanted = new URLSearchParams(window.location.search).get("stage");
+    const match = wanted && [...select.options].find((o) => o.value.includes(wanted));
+    if (match) select.value = match.value;
+    if (select.value) await loadStage(select.value);
   } catch (err) {
-    console.error("Error fetching stages list:", err);
+    console.warn("Stage list unavailable:", err);
+    toast("Could not load the stage list.", { label: "Retry", run: fetchStageList });
   }
 }
 
 export async function loadStage(stagePath) {
-  const loading = document.getElementById("loading-overlay");
-  const loadingText = document.getElementById("loading-text");
-  if (loading) loading.classList.remove("hidden");
-  if (loadingText) loadingText.textContent = `Loading ${stagePath}...`;
-
+  const loading = document.getElementById("loading");
+  loading.textContent = `Loading ${stagePath.split("/").pop()}…`;
+  loading.hidden = false;
   appState.currentStagePath = stagePath;
 
   try {
-    let stageData = null;
-
-    // Dual-mode fetch: Try static pre-parsed JSON bundle first, then dynamic API
-    let res = await fetch("api/stage_data.json").catch(() => null);
-    if (res && res.ok) {
-      const cache = await res.json();
-      const normPath = stagePath.replace(/\\/g, "/");
-      const key = Object.keys(cache).find(k => k.endsWith(normPath) || normPath.endsWith(k) || k.includes(normPath));
-      if (key && cache[key]) {
-        stageData = cache[key];
-      }
+    let data = null;
+    if (stageCache === null) {
+      const res = await fetch("api/stage_data.json").catch(() => null);
+      stageCache = res?.ok ? await res.json() : {};
     }
+    const norm = stagePath.replace(/\\/g, "/");
+    const key = Object.keys(stageCache).find((k) => k === norm || k.endsWith(norm) || norm.endsWith(k));
+    data = key ? stageCache[key] : await fetchLive(`/api/stage?path=${encodeURIComponent(stagePath)}`);
 
-    if (!stageData) {
-      const apiUrl = `/api/stage?path=${encodeURIComponent(stagePath)}`;
-      const dynRes = await fetch(apiUrl);
-      if (!dynRes.ok) throw new Error(`HTTP ${dynRes.status}`);
-      stageData = await dynRes.json();
-    }
+    if (appState.isCesiumMode) switchViewMode("three");
+    if (appState.isClashMode) toggleClashMode(false);
+    if (appState.is4DMode) toggle4DPhasingMode(false);
+    appState.selectedClashId = null;
+    disposePhysics();
+    appState.stageData = data;
+    selectPrim(null);
+    buildScene(data);
+    populateOutliner(data.hierarchy);
+    initBimUI(data);
 
-    appState.stageData = stageData;
-
-    // Build 3D WebGL scene and outliner tree
-    buildScene(stageData);
-    populateOutliner(stageData.hierarchy);
-    updateStageMetadataUI(stageData);
-    initBimUI(stageData);
-
-    // If stage contains Cesium georeference, initialize viewer in background
-    if (stageData.cesium) {
-      initCesiumViewer();
-    }
-
+    const m = data.metadata || {};
+    document.getElementById("physics-toolbar").hidden = !(m.rigidBodyCount > 0);
   } catch (err) {
-    console.error("Failed to load stage:", err);
-    alert(`Failed to load stage: ${err.message}`);
+    console.warn("Failed to load stage:", err);
+    toast(`Could not load ${stagePath.split("/").pop()}.`, { label: "Retry", run: () => loadStage(stagePath) });
   } finally {
-    if (loading) loading.classList.add("hidden");
+    loading.hidden = true;
   }
-}
-
-export function updateStageMetadataUI(data) {
-  const m = data.metadata || {};
-  const setEl = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-
-  setEl("stat-prims", m.primCount || data.prims?.length || 0);
-  setEl("stat-mats", m.materialCount || Object.keys(data.materials || {}).length || 0);
-  setEl("stat-lights", m.lightCount || data.lights?.length || 0);
-  setEl("stat-cameras", m.cameraCount || data.cameras?.length || 0);
-  setEl("stat-meters-unit", m.metersPerUnit || 0.01);
-  setEl("stat-up-axis", m.upAxis || "Y");
-
-  // Show physics action bar if rigid bodies exist
-  const physicsToolbar = document.getElementById("physics-toolbar");
-  if (physicsToolbar) {
-    physicsToolbar.classList.toggle("hidden", !(m.rigidBodyCount && m.rigidBodyCount > 0));
-  }
-
-  // Show BIM toolbar if BIM elements exist
-  const bimToolbar = document.getElementById("bim-toolbar");
-  if (bimToolbar) {
-    const isBim = (m.bimCount && m.bimCount > 0) || (data.bimSummary && data.bimSummary.elementCount > 0);
-    bimToolbar.classList.toggle("hidden", !isBim);
-  }
-}
-
-function formatBytes(bytes) {
-  if (!bytes || bytes === 0) return "0 B";
-  const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
 }

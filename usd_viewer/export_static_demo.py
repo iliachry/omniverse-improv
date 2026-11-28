@@ -28,9 +28,17 @@ SDG_SRC = os.path.join(WORKSPACE_DIR, "replicator", "_sdg_output")
 def build_static_demo():
     print(f"[*] Building static GitHub Pages web demo at: {DOCS_DIR}")
 
-    if os.path.exists(DOCS_DIR):
-        shutil.rmtree(DOCS_DIR)
+    # Replace only what this script generates, so hand-written docs (e.g. FEATURE_CATALOG.md) survive.
     os.makedirs(DOCS_DIR, exist_ok=True)
+    generated = sorted(os.listdir(STATIC_SRC)) + ["api"]
+    if os.path.exists(SDG_SRC):  # only replace the committed dataset when a fresh one exists
+        generated.append("sdg_media")
+    for item in generated:
+        target = os.path.join(DOCS_DIR, item)
+        if os.path.isdir(target):
+            shutil.rmtree(target)
+        elif os.path.exists(target):
+            os.remove(target)
 
     # 1. Copy static web assets directly (clean, uncorrupted)
     for item in sorted(os.listdir(STATIC_SRC)):
@@ -73,6 +81,14 @@ def build_static_demo():
 
     with open(os.path.join(api_dir, "stage_data.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(stage_cache, f, indent=2)
+
+    # Without a fresh dataset, rebuild api/sdg.json from the committed docs/sdg_media copy.
+    committed_ann = os.path.join(DOCS_DIR, "sdg_media", "dataset_annotations.json")
+    if not os.path.exists(SDG_SRC) and os.path.exists(committed_ann):
+        with open(committed_ann, "r", encoding="utf-8") as f_in:
+            sdg_data = json.load(f_in)
+        with open(os.path.join(api_dir, "sdg.json"), "w", encoding="utf-8", newline="\n") as f_out:
+            json.dump(sdg_data, f_out, indent=2)
 
     # 3. Copy SDG Media & Annotations
     if os.path.exists(SDG_SRC):

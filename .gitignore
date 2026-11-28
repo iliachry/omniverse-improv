@@ -27,3 +27,14 @@ _exported_dataset/
 *.usdc.tmp
 *.mp4
 *.webp
+
+# Node / web tooling
+node_modules/
+# docs/ is rebuilt by usd_viewer/export_static_demo.py; vendored libs live once, in usd_viewer/static/vendor/
+docs/vendor/
+.hypothesis/
+.claude/
+# raw Playwright recordings (the curated walkthrough lives in evidence/)
+artifacts/raw/
+*.webm
+artifacts/frames/

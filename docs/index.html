@@ -3,419 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Omniverse OpenUSD 3D Studio & SDG Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="color-scheme" content="dark">
+  <title>OpenUSD 3D Studio</title>
   <link rel="stylesheet" href="style.css">
-  
-  <!-- Three.js & OrbitControls -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <!-- Cannon.js for live USD dynamic rigid-body physics -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
-  <!-- CesiumJS for Planetary Geospatial 3D Globe -->
-  <script>window.CESIUM_BASE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/cesium/1.115.0/';</script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.115.0/Widgets/widgets.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.115.0/Cesium.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.bundle.min.js", "rapier": "./vendor/rapier3d-compat.min.js" } }
+  </script>
 </head>
 <body>
-  <div id="app">
-    <!-- Top Navigation Bar -->
-    <header id="top-bar">
-      <div class="brand">
-        <div class="nvidia-badge">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-          </svg>
-        </div>
-        <span class="brand-title">Omniverse OpenUSD</span>
-        <span class="brand-subtitle">Studio & SDG</span>
-      </div>
+  <a class="skip-link" href="#viewport">Skip to viewport</a>
 
-      <!-- Stage Selector -->
-      <div class="stage-selector-container">
-        <label for="stage-select">Stage:</label>
-        <div class="select-wrapper">
-          <select id="stage-select">
-            <option value="">Loading USD stages...</option>
-          </select>
-        </div>
-      </div>
+  <header id="top-bar">
+    <span class="brand" aria-label="OpenUSD Studio">OpenUSD Studio</span>
+    <select id="stage-select" aria-label="USD stage">
+      <option value="">Loading stages…</option>
+    </select>
+    <select id="shading-select" class="wide-only" aria-label="Shading mode">
+      <option value="pbr">PBR</option>
+      <option value="wireframe">Wireframe</option>
+      <option value="normal">Normals</option>
+    </select>
+    <button id="btn-frame" type="button" title="Frame scene (F)">Frame</button>
+    <button id="btn-export-usda" type="button" class="primary" title="Download the edited scene as .usda">Export .usda</button>
+    <button id="btn-open-sdg" type="button" class="wide-only" aria-haspopup="dialog" aria-controls="sdg-dialog">Datasets</button>
+    <span id="status-chip" class="chip" role="status" aria-live="off">
+      <span id="renderer-badge">–</span> · <span id="stat-fps" class="num">–</span> fps
+    </span>
+  </header>
 
-      <!-- Viewport & Camera Tools -->
-      <div class="toolbar-group">
-        <div class="tool-item">
-          <label for="camera-select">Camera:</label>
-          <select id="camera-select">
-            <option value="free">Free Orbit Camera</option>
-          </select>
-        </div>
+  <div id="workspace">
+    <aside id="outliner-panel" class="panel" aria-label="Stage outliner">
+      <label class="panel-title" for="outliner-search">Prims</label>
+      <input id="outliner-search" type="search" placeholder="Filter by name or path" autocomplete="off">
+      <ul id="outliner-tree" role="tree" aria-label="USD prim hierarchy"></ul>
+    </aside>
 
-        <div class="tool-item">
-          <label for="render-mode">Shading:</label>
-          <select id="render-mode">
-            <option value="pbr">PBR Shaded</option>
-            <option value="wireframe">Wireframe</option>
-            <option value="normal">Normal Visualizer</option>
-          </select>
-        </div>
+    <main id="viewport" tabindex="-1" aria-label="3D viewport">
+      <canvas id="viewport-canvas" aria-label="Rendered USD stage. Click a prim to inspect it."></canvas>
+      <section id="cesium-container" hidden aria-label="Cesium globe"></section>
 
-        <button id="btn-grid-toggle" class="btn-tool active" title="Toggle Ground Grid">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
-          Grid
-        </button>
+      <section id="physics-toolbar" class="ctx-bar" hidden aria-label="Physics simulation">
+        <button id="btn-play-physics" type="button" aria-pressed="false">Simulate</button>
+        <button id="btn-reset-physics" type="button" title="Restore the authored USD pose">Reset</button>
+        <button id="btn-nudge" type="button" title="Apply an impulse to the first dynamic body">Kick</button>
+        <select id="physics-preset" aria-label="Contact material preset">
+          <option value="default">Concrete</option>
+          <option value="rubber">Rubber</option>
+          <option value="ice">Ice</option>
+          <option value="steel">Steel</option>
+        </select>
+        <select id="gravity-select" aria-label="Gravity">
+          <option value="9.81">Earth 9.81</option>
+          <option value="1.62">Moon 1.62</option>
+          <option value="24.79">Jupiter 24.79</option>
+          <option value="0">Zero-G</option>
+        </select>
+      </section>
 
-        <button id="btn-reset-cam" class="btn-tool" title="Frame Scene (F)">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-          Frame
-        </button>
+      <section id="bim-toolbar" class="ctx-bar" hidden aria-label="BIM tools">
+        <select id="bim-storey" aria-label="Storey">
+          <option value="ALL">All storeys</option>
+        </select>
+        <select id="bim-discipline" aria-label="Discipline">
+          <option value="ALL">All disciplines</option>
+          <option value="Structural">Structural</option>
+          <option value="Architectural">Architectural</option>
+          <option value="MEP">MEP</option>
+        </select>
+        <button id="btn-bim-xray" type="button" aria-pressed="false">X-ray</button>
+        <button id="btn-bim-clash" type="button" aria-haspopup="dialog" aria-controls="clash-dialog">Clashes <span id="clash-count" class="num"></span></button>
+        <button id="btn-bim-4d" type="button" aria-haspopup="dialog" aria-controls="phasing-dialog">4D</button>
+        <button id="btn-mode-cesium" type="button" aria-pressed="false" title="Show the facility on a Cesium globe (loads CesiumJS)">Globe</button>
+        <label class="range-label" for="bim-solar-slider">Sun <output id="bim-solar-readout" class="num" for="bim-solar-slider">12:00</output></label>
+        <input id="bim-solar-slider" type="range" min="6" max="20" step="0.25" value="12">
+      </section>
 
-        <!-- SDG Dashboard Toggle -->
-        <button id="btn-toggle-sdg" class="btn-tool btn-sdg-toggle" title="Synthetic Data Annotations Dashboard">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          SDG Dashboard
-        </button>
+      <p id="viewport-hint" class="hint">Drag to orbit · right-drag to pan · scroll to zoom · F frame · Space play</p>
+      <p id="loading" class="loading" role="status" aria-live="polite" hidden>Loading…</p>
+    </main>
 
-        <!-- Export USDA Button -->
-        <button id="btn-export-usda" class="btn-tool btn-export" title="Export Modified Scene to OpenUSD (.usda)">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-          Export .usda
-        </button>
-      </div>
-
-      <!-- Badges / Stats -->
-      <div class="stats-badges">
-        <span class="badge" id="badge-axis">Up: Y</span>
-        <span class="badge" id="badge-units">Scale: cm</span>
-        <span class="badge badge-accent" id="badge-prims">0 Prims</span>
-        <span class="badge badge-fps" id="badge-fps">60 FPS</span>
-      </div>
-    </header>
-
-    <!-- Main Workspace Body -->
-    <div id="workspace">
-      <!-- Left Panel: Stage Outliner -->
-      <aside id="outliner-panel" class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Stage Outliner</span>
-          <div class="panel-actions">
-            <button id="btn-expand-all" class="btn-icon" title="Expand All">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
-            </button>
-            <button id="btn-collapse-all" class="btn-icon" title="Collapse All">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 20 5-5 5 5M7 4l5 5 5-5"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="search-bar">
-          <input type="text" id="outliner-search" placeholder="Filter prims by path or type..." />
-        </div>
-        <div id="outliner-tree" class="tree-container">
-          <!-- Tree nodes inserted dynamically -->
-        </div>
-      </aside>
-
-      <!-- Center 3D Viewport -->
-      <main id="viewport-container">
-        <canvas id="webgl-canvas"></canvas>
-        <div id="cesium-container" class="hidden"></div>
-
-        <!-- Floating Viewport Overlay Controls -->
-        <div id="viewport-overlay">
-          <!-- Selection Tag -->
-          <div id="selection-tag" class="hidden">
-            <span id="selection-tag-name">No selection</span>
-          </div>
-
-          <!-- Live Physics Action Bar -->
-          <div id="physics-toolbar" class="hidden">
-            <div class="physics-header">
-              <span class="pulse-dot"></span>
-              <span class="physics-title">PhysX Rigid-Body Simulation</span>
-            </div>
-            <div class="physics-controls">
-              <button id="btn-play-physics" class="btn-physic-action btn-play">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span id="play-btn-text">Simulate</span>
-              </button>
-              <button id="btn-reset-physics" class="btn-physic-action btn-reset" title="Reset to Initial USD Rest Pose">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                Reset
-              </button>
-              <button id="btn-nudge-ball" class="btn-physic-action btn-nudge" title="Nudge Kinetic Trigger">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-                Kick Trigger
-              </button>
-              <div class="physics-setting">
-                <label for="gravity-select">Gravity:</label>
-                <select id="gravity-select">
-                  <option value="9.81">Earth (9.81 m/s²)</option>
-                  <option value="1.62">Moon (1.62 m/s²)</option>
-                  <option value="24.79">Jupiter (24.79 m/s²)</option>
-                  <option value="0.0">Zero-G (0.0 m/s²)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- BIM & Cesium Geospatial Toolbar -->
-          <div id="bim-toolbar" class="hidden">
-            <div class="bim-header">
-              <div class="bim-title-group">
-                <span class="pulse-dot pulse-cyan"></span>
-                <span class="bim-title">BIM & Cesium Geospatial Studio</span>
-                <span id="bim-coords-badge" class="badge badge-gis">Lat: 37.9753° N | Lon: 23.7361° E | 120m WGS84</span>
-              </div>
-              <div class="bim-mode-switcher">
-                <button id="btn-mode-three" class="btn-mode-tab active" title="Three.js Studio Inspection Mode">Studio (PBR)</button>
-                <button id="btn-mode-cesium" class="btn-mode-tab" title="Live CesiumJS Planetary 3D Globe Mode">🌍 Cesium Globe</button>
-              </div>
-            </div>
-
-            <div class="bim-controls">
-              <!-- Fly to Building (Cesium mode) -->
-              <button id="btn-cesium-flyto" class="btn-bim-action hidden" title="Fly Cesium Camera to Facility Coordinates">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                Fly to Site
-              </button>
-              <!-- Storey Isolation -->
-              <div class="bim-control-group">
-                <span class="bim-group-label">Storey:</span>
-                <div class="bim-chips" id="bim-storey-chips">
-                  <button class="bim-chip active" data-storey="ALL">All</button>
-                  <button class="bim-chip" data-storey="Storey_00_Ground">Ground</button>
-                  <button class="bim-chip" data-storey="Storey_01_Lab">Lab L1</button>
-                  <button class="bim-chip" data-storey="Storey_02_Offices">Offices L2</button>
-                  <button class="bim-chip" data-storey="Storey_03_Rooftop">Rooftop</button>
-                </div>
-              </div>
-
-              <!-- Discipline Filters -->
-              <div class="bim-control-group">
-                <span class="bim-group-label">Disciplines:</span>
-                <label class="bim-toggle-label">
-                  <input type="checkbox" id="bim-toggle-struct" checked />
-                  <span class="badge-dot badge-dot-struct"></span> Structural
-                </label>
-                <label class="bim-toggle-label">
-                  <input type="checkbox" id="bim-toggle-arch" checked />
-                  <span class="badge-dot badge-dot-arch"></span> Architectural
-                </label>
-                <label class="bim-toggle-label">
-                  <input type="checkbox" id="bim-toggle-mep" checked />
-                  <span class="badge-dot badge-dot-mep"></span> MEP
-                </label>
-              </div>
-
-              <!-- X-Ray Mode -->
-              <button id="btn-bim-xray" class="btn-bim-action" title="Toggle X-Ray Transparency for Architectural Enclosure">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                X-Ray
-              </button>
-
-              <!-- Clash Detection Action Button -->
-              <button id="btn-bim-clash" class="btn-bim-action btn-clash" title="Toggle Automated BIM Clash Detection (Structural vs. MEP)">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                <span>⚡ Clashes</span>
-                <span id="clash-badge-count" class="badge-clash-count hidden">0</span>
-              </button>
-
-              <!-- 4D Phasing Action Button -->
-              <button id="btn-bim-4d" class="btn-bim-action btn-4d-phasing" title="Toggle 4D Construction Phasing & Schedule Simulation">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-                <span>📅 4D Phasing</span>
-              </button>
-
-              <!-- Solar Study Slider -->
-              <div class="bim-solar-group">
-                <span class="bim-group-label">☀️ Sun:</span>
-                <input type="range" id="bim-solar-slider" min="6" max="20" step="0.25" value="12" />
-                <span id="bim-solar-readout" class="bim-solar-val">12:00 (52°)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Viewport Help Tooltip -->
-          <div class="viewport-hints">
-            <span>🖱️ Orbit: Left Click | Pan: Right Click | Zoom: Scroll | Frame: F | Play: Space</span>
-          </div>
-        </div>
-
-        <!-- BIM Clash Detection & BCF Issue Drawer -->
-        <div id="clash-drawer" class="clash-drawer hidden">
-          <div class="clash-drawer-header">
-            <div class="clash-title-group">
-              <span class="clash-badge">IFC / BCF Coordination</span>
-              <span class="clash-title">⚡ Automated BIM Clash Detection</span>
-              <span id="clash-summary-stats" class="badge-gis">3 Interferences Found</span>
-            </div>
-            <div class="clash-header-actions">
-              <button id="btn-export-bcf" class="btn-tool btn-bcf-export" title="Export BCF / JSON Clash Coordination Report">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-                Export BCF Report
-              </button>
-              <button id="btn-close-clash" class="btn-icon" title="Close Clash Panel">✕</button>
-            </div>
-          </div>
-          <div class="clash-filter-bar">
-            <span class="clash-filter-label">Filter Severity:</span>
-            <button class="clash-filter-pill active" data-filter="ALL">All (3)</button>
-            <button class="clash-filter-pill pill-critical" data-filter="CRITICAL">🔴 Critical (1)</button>
-            <button class="clash-filter-pill pill-major" data-filter="MAJOR">🟠 Major (1)</button>
-            <button class="clash-filter-pill pill-warning" data-filter="WARNING">🟡 Warning (1)</button>
-          </div>
-          <div class="clash-list" id="clash-list-container">
-            <!-- Dynamically populated clash cards -->
-          </div>
-        </div>
-
-        <!-- 4D Construction Phasing Timeline Dock -->
-        <div id="phasing-dock" class="phasing-dock hidden">
-          <div class="phasing-dock-header">
-            <div class="phasing-title-group">
-              <span class="phasing-badge">BIM 4D SIMULATION</span>
-              <span class="phasing-title">📅 4D Construction Phasing & Lifecycle</span>
-            </div>
-            <div class="phasing-header-controls">
-              <label class="phasing-ghost-toggle" title="Show unbuilt elements as subtle transparent ghosts">
-                <input type="checkbox" id="check-4d-ghost" />
-                <span>Ghost Unbuilt</span>
-              </label>
-              <button id="btn-close-4d" class="btn-icon" title="Close 4D Timeline">✕</button>
-            </div>
-          </div>
-
-          <!-- Active Milestone Card & Progress Bar -->
-          <div class="phasing-milestone-panel">
-            <div class="phasing-milestone-row">
-              <div class="phasing-milestone-info">
-                <span class="phasing-milestone-pill" id="phasing-pill-name">Phase 6: Interior Fit-out & Commissioning</span>
-                <span class="phasing-milestone-desc" id="phasing-pill-desc">Data cluster server racks, cleanroom partitions, rooftop chillers, and bifacial solar array.</span>
-              </div>
-              <div class="phasing-stats-badge">
-                <span class="phasing-stat-pct" id="phasing-stat-pct">100%</span>
-                <span class="phasing-stat-sub" id="phasing-stat-count">87 / 87 Prims</span>
-              </div>
-            </div>
-            <div class="phasing-progress-track">
-              <div class="phasing-progress-fill" id="phasing-progress-fill" style="width: 100%;"></div>
-            </div>
-          </div>
-
-          <!-- Playback Bar & Scrubber Slider -->
-          <div class="phasing-timeline-bar">
-            <div class="phasing-playback-group">
-              <button id="btn-4d-play" class="btn-tool btn-4d-play" title="Play / Pause 4D Schedule (Space)">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" id="icon-4d-play"><path d="M8 5v14l11-7z"/></svg>
-                <span id="text-4d-play">Play</span>
-              </button>
-              <select id="select-4d-speed" class="phasing-speed-select" title="Simulation Speed">
-                <option value="1">1x Speed</option>
-                <option value="2" selected>2x Speed</option>
-                <option value="4">4x Speed</option>
-              </select>
-            </div>
-
-            <div class="phasing-slider-container">
-              <div class="phasing-slider-labels">
-                <span>M0: Foundation</span>
-                <span>M2: Ground</span>
-                <span>M4: L1 Lab</span>
-                <span>M6: Superstructure</span>
-                <span>M8: Enclosure</span>
-                <span>M10: MEP</span>
-                <span>M12: Handover</span>
-              </div>
-              <input type="range" id="slider-4d-month" min="0" max="12" step="1" value="12" class="phasing-range" />
-            </div>
-
-            <div class="phasing-month-indicator">
-              <span class="phasing-month-val" id="text-4d-month">Month 12</span>
-              <span class="phasing-month-lbl">of 12 Months</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- SDG Dataset Drawer / Modal Overlay -->
-        <div id="sdg-drawer" class="sdg-drawer hidden">
-          <div class="sdg-drawer-header">
-            <div class="sdg-title-group">
-              <span class="sdg-badge">Replicator SDG</span>
-              <span class="sdg-title">Synthetic Data & Annotations Visualizer</span>
-            </div>
-            <div class="sdg-header-actions">
-              <button id="btn-close-sdg" class="btn-icon" title="Close Dashboard">✕</button>
-            </div>
-          </div>
-
-          <div class="sdg-drawer-content">
-            <!-- Left: Frame Selector & Controls -->
-            <div class="sdg-sidebar">
-              <div class="sdg-controls-card">
-                <div class="prop-label">Annotations Display:</div>
-                <label class="sdg-checkbox-row">
-                  <input type="checkbox" id="sdg-toggle-bbox" checked />
-                  <span>2D Bounding Boxes & Class Tags</span>
-                </label>
-                <label class="sdg-checkbox-row">
-                  <input type="checkbox" id="sdg-toggle-seg" checked />
-                  <span>Semantic Segmentation Mask</span>
-                </label>
-                <div class="sdg-slider-row">
-                  <span class="prop-label">Mask Opacity:</span>
-                  <input type="range" id="sdg-seg-opacity" min="0" max="100" value="45" />
-                  <span id="sdg-opacity-val" class="prop-value">45%</span>
-                </div>
-              </div>
-
-              <div class="sdg-frame-list-header">
-                <span class="prop-label">Captured Frames (<span id="sdg-frame-count">0</span>):</span>
-              </div>
-              <div id="sdg-frame-list" class="sdg-frame-list">
-                <!-- Frame thumbs inserted dynamically -->
-              </div>
-            </div>
-
-            <!-- Center: Canvas Image Visualizer -->
-            <div class="sdg-viewer-main">
-              <div class="sdg-canvas-container">
-                <canvas id="sdg-canvas"></canvas>
-              </div>
-              <div class="sdg-frame-meta-bar" id="sdg-frame-meta">
-                <span>Select a frame on the left to inspect multi-modal annotations</span>
-              </div>
-            </div>
-
-            <!-- Right: Ground-Truth JSON Inspector -->
-            <div class="sdg-json-panel">
-              <div class="section-header">
-                <span>Ground-Truth JSON</span>
-              </div>
-              <pre id="sdg-json-view" class="sdg-json-code">Select a frame to view annotations JSON.</pre>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <!-- Right Panel: USD Prim & Live PBR Material Inspector -->
-      <aside id="inspector-panel" class="panel">
-        <div class="panel-header">
-          <span class="panel-title">USD Inspector & PBR Editor</span>
-        </div>
-        <div id="inspector-content" class="inspector-scroll">
-          <div class="inspector-placeholder">
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-              <line x1="12" y1="22.08" x2="12" y2="12"/>
-            </svg>
-            <p>Select any Prim in the 3D viewport or Stage Outliner to inspect and live-tweak its OpenUSD properties, PBR shaders, and physics schemas.</p>
-          </div>
-        </div>
-      </aside>
-    </div>
+    <aside id="inspector-panel" class="panel" aria-label="Prim inspector">
+      <h2 class="panel-title">Inspector</h2>
+      <section id="inspector-content" aria-live="polite">
+        <p class="muted">Select a prim in the viewport or the outliner to edit its material, preview a TSL look, and read its USD, physics and BIM data.</p>
+      </section>
+    </aside>
   </div>
+
+  <dialog id="clash-dialog" class="drawer drawer-right" aria-labelledby="clash-title">
+    <header class="dialog-head">
+      <h2 id="clash-title">Clashes <span id="clash-summary" class="muted num"></span></h2>
+      <button type="button" class="close" data-close aria-label="Close clashes">✕</button>
+    </header>
+    <section class="dialog-tools">
+      <select id="clash-filter" aria-label="Severity filter">
+        <option value="ALL">All severities</option>
+        <option value="CRITICAL">Critical</option>
+        <option value="MAJOR">Major</option>
+        <option value="WARNING">Warning</option>
+      </select>
+      <button id="btn-export-bcf" type="button">Export BCF</button>
+    </section>
+    <ul id="clash-list" class="card-list" aria-label="Detected clashes"></ul>
+  </dialog>
+
+  <dialog id="phasing-dialog" class="drawer drawer-bottom" aria-labelledby="phasing-title">
+    <header class="dialog-head">
+      <h2 id="phasing-title">4D phasing · <span id="phasing-month" class="num">Month 0</span></h2>
+      <button type="button" class="close" data-close aria-label="Close 4D phasing">✕</button>
+    </header>
+    <p id="phasing-milestone" class="milestone"></p>
+    <section class="dialog-tools">
+      <button id="btn-4d-play" type="button" aria-pressed="false">Play</button>
+      <select id="select-4d-speed" aria-label="Playback speed">
+        <option value="1">1×</option>
+        <option value="2" selected>2×</option>
+        <option value="4">4×</option>
+      </select>
+      <input id="phasing-slider" type="range" min="0" max="12" step="1" value="0" aria-label="Construction month">
+      <label class="check"><input id="check-4d-ghost" type="checkbox"> Ghost unbuilt</label>
+      <span id="phasing-progress" class="num muted"></span>
+    </section>
+  </dialog>
+
+  <dialog id="sdg-dialog" class="modal" aria-labelledby="sdg-title">
+    <header class="dialog-head">
+      <h2 id="sdg-title">Synthetic dataset <span id="sdg-summary" class="muted num"></span></h2>
+      <button type="button" class="close" data-close aria-label="Close dataset viewer">✕</button>
+    </header>
+    <section class="sdg-body">
+      <nav id="sdg-frames" class="sdg-frames" aria-label="Captured frames"></nav>
+      <figure class="sdg-figure">
+        <canvas id="sdg-canvas" width="512" height="512" aria-label="Frame with annotation overlays"></canvas>
+        <figcaption id="sdg-meta" class="muted num"></figcaption>
+      </figure>
+      <section class="sdg-side">
+        <label class="check"><input id="sdg-toggle-bbox" type="checkbox" checked> Boxes</label>
+        <label class="check"><input id="sdg-toggle-seg" type="checkbox" checked> Segmentation</label>
+        <label class="range-label" for="sdg-seg-opacity">Mask <output id="sdg-opacity-val" class="num" for="sdg-seg-opacity">45%</output></label>
+        <input id="sdg-seg-opacity" type="range" min="0" max="100" value="45">
+        <pre id="sdg-json" class="code" tabindex="0" aria-label="Frame annotations JSON"></pre>
+      </section>
+    </section>
+  </dialog>
+
+  <section id="toast-region" class="toasts" aria-live="polite" aria-label="Notifications"></section>
 
   <script type="module" src="js/main.js"></script>
 </body>
