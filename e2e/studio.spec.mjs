@@ -136,11 +136,23 @@ async function waitReady(page) {
   await page.waitForFunction(() => window.studioReady === true && window.appState?.scenePrims?.size > 0, null, { timeout: 30000 });
 }
 
-async function canvasHasImage(page) {
-  // Read back the rendered frame through a screenshot of the canvas: a blank canvas is one flat colour.
+/** Luminance standard deviation of the rendered canvas (screenshot decoded in the page). Blank ~ 0. */
+async function canvasLumaStd(page) {
   const png = await page.locator("#viewport-canvas").screenshot();
-  return png.length > 20000; // a flat 1-colour PNG of this size compresses to a few KB
+  return page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    const c = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
+    const ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    const d = ctx.getImageData(0, 0, c.width, c.height).data;
+    let n = 0, s = 0, s2 = 0;
+    for (let i = 0; i < d.length; i += 16) { const y = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; s += y; s2 += y * y; n++; }
+    return Math.sqrt(Math.max(0, s2 / n - (s / n) ** 2));
+  }, png.toString("base64"));
 }
+
 
 async function run() {
   rmSync(path.join(VIDEO_DIR, "raw"), { recursive: true, force: true });
@@ -203,8 +215,10 @@ async function run() {
     await page.goto(`${base}?stage=bim_cesium`);
     await waitReady(page);
     await narrate("A georeferenced BIM stage, rendered with WebGPU.");
+    await page.waitForTimeout(300); // let a few frames (shadows) land
     const boot = await page.evaluate(() => ({ backend: appState.rendererBackend, prims: appState.scenePrims.size }));
-    check("FEAT-01", "stage loads and renders", boot.prims === 88 && (await canvasHasImage(page)), boot);
+    boot.lumaStd = +(await canvasLumaStd(page)).toFixed(1);
+    check("FEAT-01", "stage loads and renders", boot.prims === 88 && boot.lumaStd > 8, boot);
     await pause();
 
     await narrate("The outliner is a keyboard tree with a path filter.");
@@ -428,10 +442,14 @@ async function run() {
       watch(p2);
       await p2.goto(`${base}?renderer=webgl&stage=procedural`);
       await waitReady(p2);
+      await p2.waitForTimeout(300);
       const backend = await p2.evaluate(() => appState.rendererBackend);
-      check("FEAT-01", "forced WebGL2 fallback renders", backend === "WebGL2" && (await canvasHasImage(p2)), { backend });
+      const lumaStd = +(await canvasLumaStd(p2)).toFixed(1);
+      check("FEAT-01", "forced WebGL2 fallback renders", backend === "WebGL2" && lumaStd > 8, { backend, lumaStd });
       await c2.close();
     }
+  } catch (err) {
+    check("RUN", "walkthrough aborted", false, { error: String(err).split("\n")[0] });
   } finally {
     await browser.close();
     proc.kill();
@@ -455,6 +473,10 @@ async function run() {
   };
   if (VIDEO) writeFileSync(path.join(VIDEO_DIR, "narration.json"), JSON.stringify(narration, null, 2) + "\n");
   writeFileSync(path.join(OUT, "playwright", "report.json"), JSON.stringify(report, null, 2) + "\n");
+  if (!report.zeroViolations) {
+    console.log("pageErrors:", JSON.stringify(report.pageErrors), "\nconsoleErrors:", JSON.stringify(report.consoleErrors),
+      "\nfailedRequests:", JSON.stringify(report.failedRequests), "\nhttpErrors:", JSON.stringify(report.httpErrors));
+  }
   console.log(`\n${results.length - failed.length}/${results.length} checks passed · pageErrors=${report.pageErrors.length} consoleErrors=${report.consoleErrors.length} failedRequests=${report.failedRequests.length} httpErrors=${report.httpErrors.length}`);
   process.exit(report.zeroViolations ? 0 : 1);
 }

@@ -77,7 +77,7 @@ export async function loadStage(stagePath) {
     const m = data.metadata || {};
     document.getElementById("physics-toolbar").hidden = !(m.rigidBodyCount > 0);
   } catch (err) {
-    console.warn("Failed to load stage:", err);
+    console.error("Failed to load stage:", err);
     toast(`Could not load ${stagePath.split("/").pop()}.`, { label: "Retry", run: () => loadStage(stagePath) });
   } finally {
     loading.hidden = true;
