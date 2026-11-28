@@ -159,7 +159,11 @@ async function run() {
   mkdirSync(path.join(OUT, "playwright"), { recursive: true });
   mkdirSync(path.join(VIDEO_DIR, "raw"), { recursive: true });
   const { proc, base } = await startServer();
-  const browser = await chromium.launch({ args: ["--enable-unsafe-webgpu", "--enable-gpu", "--ignore-gpu-blocklist"] });
+  // WebGPU is only requested where Chromium supports it (macOS/Metal). On headless Linux it would
+  // run on software Vulkan behind --enable-unsafe-webgpu and fail buffer mapping, so there the
+  // Studio takes its automatic WebGL2 fallback, as real users without WebGPU do. E2E_WEBGPU=1 forces it.
+  const wantWebGPU = process.platform === "darwin" || process.env.E2E_WEBGPU === "1";
+  const browser = await chromium.launch({ args: wantWebGPU ? ["--enable-unsafe-webgpu", "--enable-gpu", "--ignore-gpu-blocklist"] : [] });
   let telemetry = null;
 
   try {
@@ -459,6 +463,7 @@ async function run() {
   const report = {
     generatedAt: new Date().toISOString(),
     harness: "e2e/studio.spec.mjs (Playwright, headless Chromium)",
+    platform: process.platform,
     ...telemetry,
     stepsToValue: 1,
     stateCompleteness: ["loading", "empty-selection", "error-with-retry", "no-dataset"],
